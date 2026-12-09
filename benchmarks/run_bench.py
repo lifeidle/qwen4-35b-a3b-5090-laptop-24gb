@@ -1,18 +1,31 @@
-"""Benchmark the local Qwen4-35B-A3B UD-IQ4_XS llama.cpp server.
+"""Benchmark a local OpenAI-compatible Qwen4-35B-A3B server.
 
-The server must already be running (see scripts/start-qwen4-24g.bat).
-Results are written to benchmarks/results.json next to this file.
+Defaults target the llama.cpp server on :8082. Set BENCH_URL, BENCH_MODEL,
+BENCH_OUT and BENCH_ENGINE to benchmark another engine (e.g. FreeToken on :1919).
 """
 
 import concurrent.futures
 import json
+import os
+import re
 import subprocess
 import time
 import urllib.request
 from pathlib import Path
 
-URL = "http://127.0.0.1:8082"
-OUT = Path(__file__).with_name("results.json")
+URL = os.environ.get("BENCH_URL", "http://127.0.0.1:8082")
+MODEL = os.environ.get("BENCH_MODEL", "qwen4")
+ENGINE = os.environ.get("BENCH_ENGINE", "llama.cpp")
+OUT = Path(os.environ.get("BENCH_OUT", str(Path(__file__).with_name("results.json"))))
+HEALTH_URL = os.environ.get("BENCH_HEALTH_URL", URL + "/health")
+TOKENIZER_EXE = os.environ.get(
+    "BENCH_TOKENIZER_EXE",
+    r"C:\Users\chenhua\Desktop\qwen4-35b-a3b-5090\runtime\bin\llama-tokenize.exe",
+)
+TOKENIZER_MODEL = os.environ.get(
+    "BENCH_TOKENIZER_MODEL",
+    r"D:\models\Qwen4-35B-A3B-GGUF\UD-IQ4_XS\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+)
 
 
 def post(path, payload, timeout=600):
@@ -28,12 +41,12 @@ def post(path, payload, timeout=600):
 def wait_ready():
     for _ in range(60):
         try:
-            with urllib.request.urlopen(URL + "/health", timeout=3) as r:
+            with urllib.request.urlopen(HEALTH_URL, timeout=3) as r:
                 if r.status == 200:
                     return
         except Exception:
             time.sleep(1)
-    raise RuntimeError("server not ready on " + URL)
+    raise RuntimeError("server not ready on " + HEALTH_URL)
 
 
 def vram():
@@ -63,7 +76,7 @@ def summarize(resp, wall_s):
 
 def chat(prompt, effort="low", max_tokens=256):
     payload = {
-        "model": "qwen4",
+        "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 1.0,
         "top_p": 0.95,
@@ -78,8 +91,21 @@ def chat(prompt, effort="low", max_tokens=256):
 
 
 def approx_tokens(text):
-    r = post("/tokenize", {"content": text, "add_special": False})
-    return len(r.get("tokens", []))
+    """Use the server's /tokenize endpoint, falling back to llama-tokenize."""
+    try:
+        r = post("/tokenize", {"content": text, "add_special": False})
+        return len(r.get("tokens", []))
+    except Exception:
+        if not Path(TOKENIZER_EXE).exists():
+            raise
+        out = subprocess.run(
+            [TOKENIZER_EXE, "-m", TOKENIZER_MODEL, "--stdin", "--show-count"],
+            input=text, text=True, capture_output=True, timeout=120,
+        ).stdout
+        m = re.search(r"Total number of tokens:\s*(\d+)", out)
+        if not m:
+            raise RuntimeError("could not count tokens with llama-tokenize")
+        return int(m.group(1))
 
 
 def long_prompt(target_tokens, seed):
@@ -88,16 +114,21 @@ def long_prompt(target_tokens, seed):
         "Each token is routed to eight experts out of 256, and the n-gram table is read from memory. "
         "Prompt processing is bandwidth bound while decoding is latency bound. "
     )
+    # Estimate the repeated block once, then build the prompt without repeatedly
+    # invoking the tokenizer (important when the server has no /tokenize route).
+    base_tokens = approx_tokens(base)
+    question = "\nQuestion: What is the main bottleneck during prompt processing and during decoding? Answer briefly."
     parts = [f"Context marker {seed}. "]
-    while approx_tokens(" ".join(parts)) < target_tokens:
+    count = approx_tokens(parts[0]) + approx_tokens(question)
+    while count < target_tokens:
         parts.append(base)
-    parts.append("\nQuestion: What is the main bottleneck during prompt processing and during decoding? Answer briefly.")
-    return " ".join(parts)
+        count += base_tokens
+    return " ".join(parts) + question
 
 
 def main():
     wait_ready()
-    results = {"server": URL, "model": "Qwen4-35B-A3B UD-IQ4_XS", "scenarios": {}}
+    results = {"server": URL, "engine": ENGINE, "model": "Qwen4-35B-A3B UD-IQ4_XS", "scenarios": {}}
     s = results["scenarios"]
 
     # 1) cold and warm short chat (the first request after load pays the engram warm-up)
