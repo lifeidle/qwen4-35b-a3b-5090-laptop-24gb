@@ -4,7 +4,7 @@
 
 **本地实测 / Local benchmark · GGUF · llama.cpp · OpenAI-compatible API**
 
-[![auto language](https://img.shields.io/badge/auto%20language-zh%2Fen-0969da)](https://lifeidle.github.io/Qwen4-35B-A3B-5090-Laptop-24GB/) [![license](https://img.shields.io/badge/model-Apache--2.0-green)](https://huggingface.co/Qwen/Qwen4-35B-A3B) [![GPU](https://img.shields.io/badge/GPU-RTX%205090%20Laptop%2024GB-orange)](docs/quantization.md)
+[![auto language](https://img.shields.io/badge/auto%20language-zh%2Fen-0969da)](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) [![license](https://img.shields.io/badge/model-Apache--2.0-green)](https://huggingface.co/Qwen/Qwen4-35B-A3B) [![GPU](https://img.shields.io/badge/GPU-RTX%205090%20Laptop%2024GB-orange)](docs/quantization.md)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 > **2026-12-09 更新**：原始结论是 llama.cpp；随后在同一台机器上实测了最新版 Strata、Basalt 0.7.2 NVFP4 与 Magnitude 0.3.23 NVFP4。完整对比见 [docs/engine-benchmarks.md](docs/engine-benchmarks.md)。
 
-> **语言 / Language**: [自动按浏览器语言切换 / auto-detect by browser language](https://lifeidle.github.io/Qwen4-35B-A3B-5090-Laptop-24GB/) · [中文完整版](README.zh-CN.md) · [Full English version](README.en.md)
+> **语言 / Language**: [自动按浏览器语言切换 / auto-detect by browser language](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [中文完整版](README.zh-CN.md) · [Full English version](README.en.md)
 >
 > GitHub 的 README 是静态文件，无法真正读取浏览器语言；上面的 Pages 首页用 `navigator.language` 自动选择中文或英文。
 
