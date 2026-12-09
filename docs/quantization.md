@@ -88,3 +88,16 @@ Measured gain on the code task: **148.6 vs 121.3 tok/s (+22.5%)**. Depth 2 may b
 - Higher reasoning effort produced more thorough code, not slower per-token decoding.
 
 No formal perplexity or benchmark suite (GSM8K / BFCL) was run locally; the accuracy column above is Unsloth's published evaluation, not our measurement.
+
+## NVFP4 packs vs UD-IQ4_XS — quality evidence
+
+The 2026-12-09 engine benchmark also tested two third-party NVFP4 packs. Their quality metrics use different suites; do not compare the raw percentages directly.
+
+| Weight recipe | Published fidelity evidence | Practical note |
+|---|---|---|
+| **UD-IQ4_XS** | Unsloth 300-question eval 95.2%; BF16 95.3%; KLD 0.0532; Top-1 91.83% | 20.5 GB resident, best 24GB GGUF balance |
+| **Basalt NVFP4** | 417 conversations vs vLLM BF16: KLD 0.0711, Top-1 93.67%; code 97.62%, reasoning 97.79%, chat 91.36% | Fastest measured engine; code/reasoning fidelity is strong, chat/multilingual weaker |
+| **Basalt MXFP8** | KLD 0.0390 ± 0.0020, Top-1 95.37% | Closer to BF16, but 61.9 GB and not practical for 24GB |
+| **Magnitude NVFP4** | GSM8K 98.5% vs BF16 99.0%; AIME 2025 88.33% = BF16 | RadixArk task scores; no same-suite KLD published |
+
+Full cross-engine data: [`engine-benchmarks.md`](engine-benchmarks.md).
