@@ -1,5 +1,7 @@
 # Benchmark methodology and full data
 
+> **2026-12-09 update**: this file documents the original llama.cpp baseline. A newer cross-engine benchmark on the same machine is in [`engine-benchmarks.md`](engine-benchmarks.md), with raw data for Strata, Basalt and Magnitude.
+
 ## Setup
 
 - Server: `llama-server.exe` from llama.cpp `b12973`, Windows x64 CUDA 13.5.
@@ -33,7 +35,7 @@
 }
 ```
 
-The machine-readable source of truth is [`results.json`](../benchmarks/results.json).
+The machine-readable source of truth for the baseline is [`results.json`](../benchmarks/results.json). Cross-engine sources are [`results-strata-iq4xs.json`](../benchmarks/results-strata-iq4xs.json), [`results-basalt-nvfp4.json`](../benchmarks/results-basalt-nvfp4.json), and [`results-magnitude-nvfp4.json`](../benchmarks/results-magnitude-nvfp4.json).
 
 ## How to read these numbers
 
