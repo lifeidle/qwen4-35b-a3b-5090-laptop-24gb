@@ -1,6 +1,8 @@
-# Engine selection: what was tried and why llama.cpp won
+# Engine selection history — 2026-12-04 initial trial
 
-Goal: run `Qwen4-35B-A3B UD-IQ4_XS` on an RTX 5090 Laptop 24 GB with an OpenAI-compatible API, using what was already on the machine if possible.
+> **Final result (2026-12-09)**: this document is kept as the historical record of the first deployment. Newer versions changed the conclusion: **Strata 0.2.29 can directly load the original UD-IQ4_XS GGUF and is the best no-model-change option; Basalt 0.7.2 NVFP4 is fastest overall**. See [`engine-benchmarks.md`](engine-benchmarks.md) for the current data.
+
+Goal of the original trial: run `Qwen4-35B-A3B UD-IQ4_XS` on an RTX 5090 Laptop 24 GB with an OpenAI-compatible API, using what was already on the machine if possible.
 
 ## 1. Strata — installed, but incompatible with this quant
 
@@ -85,3 +87,13 @@ This gives:
 5. Active upstream maintenance and a direct match with Unsloth's own Qwen4 guide.
 
 The one downside versus Strata/Basalt is that the expert pool is llama.cpp's generic implementation rather than a hand-tuned MoE cache. Measured decode of 133–157 tok/s on a 24 GB laptop card is nevertheless strong, and the OpenAI-compatible API works out of the box.
+
+## 2026-12-09 update — what changed
+
+| Old finding | Current status |
+|---|---|
+| Strata 0.1.55 rejects UD-IQ4_XS dynamic experts | Strata 0.2.26+ officially supports Qwen4; 0.2.29 loaded the original GGUF directory directly and reached 265 tok/s code |
+| Basalt 0.3.3 Windows archive lacks the converter | Basalt 0.7.x ships self-contained `.basalt` packs; NVFP4 pack measured 344 tok/s code |
+| Magnitude was not benchmarked | Magnitude 0.3.23 loaded its NVFP4 pack, but measured only 137 tok/s code on this laptop |
+
+Current recommendation is in [`engine-benchmarks.md`](engine-benchmarks.md). This file remains useful for the exact historical errors and why the initial llama.cpp baseline was chosen.
