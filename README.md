@@ -12,16 +12,16 @@
 
 | 项目 / Item | 结果 / Result |
 |---|---|
-| **模型 / Model** | `Qwen4-35B-A3B` · **UD-IQ4_XS** (Unsloth Dynamic GGUF, 2 shards, ~30 GB) |
-| **引擎 / Engine** | **llama.cpp b12973** (nightly, Windows x64, CUDA 13.5) |
 | **硬件 / Hardware** | RTX 5090 **Laptop 24GB** + 63.4 GiB RAM |
-| **显存 / VRAM** | **20,960 / 24,463 MiB (85.7%)** |
-| **提示词处理 / Prefill** | **3,391–4,033 tok/s** (2K–16K)，30K 时 **3,766 tok/s** |
-| **解码 / Decode** | 短问答 **84–90 tok/s**；代码/推理 **133–157 tok/s** |
-| **最佳成绩 / Best** | **157.3 tok/s**，611 tokens / 4.05 s（代码任务，`reasoning_high`） |
-| **MTP 增益 / MTP gain** | **+22.5%**（148.6 vs 121.3 tok/s，同任务开启/关闭） |
-| **并发 / Concurrency** | 1 / 2 / 4 请求 → **123 / 147 / 156 tok/s** 聚合 |
-| **API** | `http://127.0.0.1:8082/v1`（OpenAI-compatible） |
+| **不换模型最快 / Fastest without changing weights** | **Strata 0.2.29 + UD-IQ4_XS**：代码 **265 tok/s**，30K prefill **5,926 tok/s** |
+| **总体最快 / Fastest overall** | **Basalt 0.7.2 + NVFP4**：代码 **344 tok/s**，16K prefill **15,736 tok/s** |
+| **稳定基线 / Stable baseline** | **llama.cpp b12973 + UD-IQ4_XS**：代码 **157 tok/s**，30K prefill **3,766 tok/s** |
+| **原创量化推荐 / Best GGUF quant** | **UD-IQ4_XS**：20.5 GB 权重，95.2% 评测精度，接近 BF16 的 95.3% |
+| **Magnitude NVFP4** | 本机实测代码最高 **137 tok/s**，未达到官方估算；不推荐本机使用 |
+| **显存 / VRAM** | llama.cpp **20,960 MiB (85.7%)**；Strata **~22.0 GB**；Basalt **~22.2 GB** |
+| **最佳 API / APIs** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
+
+> **2026-12-09 更新**：原始结论是 llama.cpp；随后在同一台机器上实测了最新版 Strata、Basalt 0.7.2 NVFP4 与 Magnitude 0.3.23 NVFP4。完整对比见 [docs/engine-benchmarks.md](docs/engine-benchmarks.md)。
 
 > **语言 / Language**: [自动按浏览器语言切换 / auto-detect by browser language](https://lifeidle.github.io/Qwen4-35B-A3B-5090-Laptop-24GB/) · [中文完整版](README.zh-CN.md) · [Full English version](README.en.md)
 >
@@ -29,7 +29,47 @@
 
 ---
 
-## 图表 / Charts
+## 2026-12-09 引擎横评 / Engine benchmark update
+
+**结论：不换模型选 Strata；愿意换 NVFP4 包则选 Basalt。**  
+**Takeaway: keep UD-IQ4_XS → Strata; switch to NVFP4 → Basalt.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-ranking.svg">
+  <img src="assets/charts/engine-ranking.svg" alt="Final engine recommendation">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-decode-comparison.svg">
+  <img src="assets/charts/engine-decode-comparison.svg" alt="Decode comparison across engines">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-prefill-comparison.svg">
+  <img src="assets/charts/engine-prefill-comparison.svg" alt="Prefill comparison across engines">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-concurrency-comparison.svg">
+  <img src="assets/charts/engine-concurrency-comparison.svg" alt="Concurrency comparison across engines">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-pack-vram.svg">
+  <img src="assets/charts/engine-pack-vram.svg" alt="Model packs and VRAM footprint">
+</picture>
+
+**质量口径不同，不能把任务准确率和 token 一致率直接比较。**  
+**Quality metrics come from different suites — do not compare the percentages directly.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-quality-evidence.svg">
+  <img src="assets/charts/engine-quality-evidence.svg" alt="Quality evidence by quantization">
+</picture>
+
+---
+
+## 原始基线图表 / Original baseline charts
 
 **提示词越长，处理速度稳定在 3.4k–4.0k tok/s。**  
 **Prefill stays at 3.4k–4.0k tok/s from 2K to 30K tokens.**
@@ -84,7 +124,8 @@
   <img src="assets/charts/vram-budget.svg" alt="VRAM budget">
 </picture>
 
-**引擎选型。** **Engine selection.**
+**最初的引擎尝试（历史记录）；最新结论见上方横评图。**  
+**Initial engine trial (history); see the update above for the current recommendation.**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-decision.svg">
@@ -95,9 +136,9 @@
 
 ## 中文速览 / Quick look (EN)
 
-**中文**：24GB 笔记本 5090 上跑 Qwen4 的关键不是把 30GB 全塞进显存，而是把 20B 的 engram/PLE 查表留在内存。选 UD-IQ4_XS 是因为它是官方推荐的 24GB 量化档：权重约 20.5GB、精度 95.2% 接近 BF16，而且自带 MTP 草稿头。Strata 打好的包因为动态量化专家不对齐而启动失败，Basalt 的 Windows 包没带转换工具，本地旧版 llama.cpp 不支持 qwen4exp，所以最终用官方 nightly b12973。实测显存 20.96GiB，代码任务最高 157 tok/s，30K 提示词处理 3,766 tok/s。
+**中文**：24GB 笔记本 5090 跑 Qwen4 的核心一直是把 20B 的 engram/PLE 查表留在内存。最初我们用官方 llama.cpp b12973 + UD-IQ4_XS 跑通：显存 20.96GiB、代码 157 tok/s。2026-12-09 同机横评后结论更新：**继续用 UD-IQ4_XS 就选 Strata 0.2.29**（代码 265 tok/s，且不用换量化）；**愿意换 NVFP4 包就选 Basalt 0.7.2**（代码 344 tok/s、16K prefill 15.7k tok/s）。Magnitude 0.3.23 能吃本地 NVFP4，但实测只有 137 tok/s，远低于其官网估算。
 
-**EN**: The trick on a 24GB laptop 5090 is not to fit all 30GB into VRAM — it is to keep the 20B engram/PLE lookup table in host RAM. UD-IQ4_XS is the recommended 24GB quant: ~20.5GB of weights, 95.2% accuracy vs 95.3% BF16, and an embedded MTP draft head. Strata rejected this dynamic quant's expert geometry, Basalt's Windows archive lacks the GGUF converter, and the bundled llama.cpp was too old, so official nightly b12973 was used. Measured: 20.96GiB VRAM, up to 157 tok/s decode on code, and 3,766 tok/s prefill at 30K tokens.
+**EN**: The trick on a 24GB laptop 5090 is to keep the 20B engram/PLE lookup table in host RAM. The original working setup was llama.cpp b12973 + UD-IQ4_XS: 20.96GiB VRAM, 157 tok/s on code. The 2026-12-09 cross-engine update is clear: **stay on UD-IQ4_XS → Strata 0.2.29** (265 tok/s, no weight change); **switch to NVFP4 → Basalt 0.7.2** (344 tok/s code, 15.7k tok/s 16K prefill). Magnitude 0.3.23 loads the local NVFP4 pack but measured only 137 tok/s, far below its published estimate.
 
 ---
 
@@ -108,6 +149,7 @@
 - [量化选型细节](docs/quantization.md) / [Quantization details](docs/quantization.md)
 - [引擎选型细节](docs/engine-selection.md) / [Engine selection details](docs/engine-selection.md)
 - [基准方法与原始数据](docs/benchmarks.md) / [Benchmark methodology](docs/benchmarks.md)
+- [2026-12-09 引擎横评：llama.cpp / Strata / Basalt / Magnitude](docs/engine-benchmarks.md)
 - [常见问题 FAQ（中英双语）](docs/faq.md)
 - [一键启动脚本](scripts/start-qwen4-24g.bat) · [测试脚本](benchmarks/run_bench.py) · [原始数据](benchmarks/results.json)
 
@@ -123,6 +165,10 @@
 - `llama-server draft-mtp speculative decoding benchmark`
 - `Qwen4 OpenAI API 本地部署`
 - `24GB VRAM local LLM Qwen4 benchmark`
+- `Qwen4 Strata 0.2.29 UD-IQ4_XS benchmark`
+- `Qwen4 Basalt NVFP4 5090 Laptop tok/s`
+- `Qwen4 Magnitude NVFP4 benchmark`
+- `Qwen4 llama.cpp vs Strata vs Basalt`
 
 ## 复现 / Reproduce
 
