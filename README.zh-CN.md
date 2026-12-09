@@ -6,20 +6,58 @@
 
 | 项目 | 结果 |
 |---|---|
-| **模型** | `Qwen4-35B-A3B` · **UD-IQ4_XS**（Unsloth Dynamic GGUF，两个分片，约 30GB） |
-| **引擎** | **llama.cpp b12973**（nightly，Windows x64，CUDA 13.5） |
 | **硬件** | RTX 5090 **Laptop 24GB**（24,463 MiB）+ 63.4 GiB 内存 |
-| **显存** | **20,960 / 24,463 MiB（85.7%）** |
-| **提示词处理** | **3,391–4,033 tok/s**（2K–16K）；30K 时 **3,766 tok/s** |
-| **解码** | 短问答 **84–90 tok/s**；代码/推理 **133–157 tok/s** |
-| **最佳成绩** | **157.3 tok/s**，611 tokens / 4.05 秒（代码任务，`reasoning_high`） |
-| **MTP 增益** | **+22.5%**（148.6 vs 121.3 tok/s，同任务开关对比） |
-| **并发** | 1 / 2 / 4 请求 → **123 / 147 / 156 tok/s** 聚合 |
-| **API** | `http://127.0.0.1:8082/v1`（OpenAI 兼容） |
+| **不换模型最快** | **Strata 0.2.29 + UD-IQ4_XS**：代码 **265 tok/s**，30K prefill **5,926 tok/s** |
+| **总体最快** | **Basalt 0.7.2 + NVFP4**：代码 **344 tok/s**，16K prefill **15,736 tok/s** |
+| **稳定基线** | **llama.cpp b12973 + UD-IQ4_XS**：代码 **157 tok/s**，30K prefill **3,766 tok/s** |
+| **最佳 GGUF 量化** | **UD-IQ4_XS**：20.5GB 权重，95.2% 评测精度，接近 BF16 的 95.3% |
+| **Magnitude NVFP4** | 本机代码最高 **137 tok/s**，未达到官方估算；不推荐本机使用 |
+| **显存** | llama.cpp **20,960 MiB（85.7%）**；Strata **约 22.0GB**；Basalt **约 22.2GB** |
+| **API** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
+
+> **2026-12-09 更新**：最初结论是 llama.cpp。随后在同一台机器上实测最新版 Strata、Basalt 0.7.2 NVFP4 与 Magnitude 0.3.23 NVFP4，完整对比见 [docs/engine-benchmarks.md](docs/engine-benchmarks.md)。
 
 ---
 
-## 图表
+## 2026-12-09 引擎横评
+
+**结论：不换模型选 Strata；愿意换 NVFP4 包则选 Basalt。**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-ranking.svg">
+  <img src="assets/charts/engine-ranking.svg" alt="最终引擎推荐">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-decode-comparison.svg">
+  <img src="assets/charts/engine-decode-comparison.svg" alt="各引擎解码速度对比">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-prefill-comparison.svg">
+  <img src="assets/charts/engine-prefill-comparison.svg" alt="各引擎提示词处理速度对比">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-concurrency-comparison.svg">
+  <img src="assets/charts/engine-concurrency-comparison.svg" alt="各引擎并发吞吐对比">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-pack-vram.svg">
+  <img src="assets/charts/engine-pack-vram.svg" alt="模型包与显存占用">
+</picture>
+
+**质量口径不同，不能把任务准确率和 token 一致率直接比较。**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-quality-evidence.svg">
+  <img src="assets/charts/engine-quality-evidence.svg" alt="不同量化质量证据">
+</picture>
+
+---
+
+## 原始基线图表
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/prefill-by-length.svg">
@@ -56,9 +94,11 @@
   <img src="assets/charts/vram-budget.svg" alt="显存预算">
 </picture>
 
+最初的引擎尝试（历史记录）：
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-decision.svg">
-  <img src="assets/charts/engine-decision.svg" alt="引擎选型">
+  <img src="assets/charts/engine-decision.svg" alt="最初的引擎选型">
 </picture>
 
 ---
@@ -95,16 +135,16 @@ Qwen4-35B-A3B 不只是 35B：除 35B MoE 权重（每 token 激活 3B）外，�
 3. engram 可分离：第二个分片就是 PLE 表，用 `-ot per_layer_token_embd=CPU --lazy-mode on` 留在主机内存按需读取。
 4. MTP 头打包在分片 1，无需额外下载草稿模型。
 
-## 3. 为什么用 llama.cpp
+## 3. 引擎选型：2026-12-09 最终结论
 
-| 引擎 | 位置 | 结果 |
+| 目标 | 赢家 | 实测结果 |
 |---|---|---|
-| Strata | `D:\Strata`，engine 0.1.55 | **不兼容**。工具能生成 Qwen4 pack，但引擎报 `native experts: expert geometry is not whole blocks`；Strata 的原生专家路径要求整块专家，UD-IQ4_XS 是动态量化。 |
-| Basalt | `D:\Strata\basalt-win\basalt-v0.3.3-windows-x64` | Windows 包只有引擎，**没有 `tools/convert/convert.py`**，无法本地转换 GGUF。 |
-| 内置 llama.cpp | `~/.unsloth/llama.cpp`，b10840（2026-09） | 太旧；Qwen4 支持在 2026-12-03 的 PR #33626 才合入。 |
-| **官方 llama.cpp b12973** | 下载到 `runtime/bin` | **可用**：首个包含 Qwen4 的 nightly，官方 Unsloth 指南也用 llama.cpp。 |
+| **继续用现有 UD-IQ4_XS 权重** | **Strata 0.2.29** | 代码 265 tok/s，30K prefill 5,926 tok/s，4 并发聚合 191 tok/s |
+| **追求最高速度、愿意换包** | **Basalt 0.7.2 NVFP4** | 代码 344 tok/s，16K prefill 15,736 tok/s，4 并发聚合 326 tok/s |
+| **简单、稳定、兼容广** | **llama.cpp b12973 UD-IQ4_XS** | 代码 157 tok/s，30K prefill 3,766 tok/s，OpenAI API 开箱可用 |
+| **本机不推荐** | Magnitude 0.3.23 NVFP4 | 代码最高 137 tok/s，30K prefill 1,782 tok/s，未达到约 192 tok/s 的估算 |
 
-llama.cpp 还提供 OpenAI 兼容服务端、Jinja 模板与思考档位、Q8 KV、MTP 推测解码等正是本模型需要的开关。
+2026-12-04 最初测试的是 Strata 0.1.55 与 Basalt 0.3.3：当时 Strata 不接受动态量化专家几何，Basalt Windows 包没有转换工具。这些记录现在只作历史参考。Strata 0.2.26+ 已正式支持 Qwen4，并可直接加载原始 GGUF 目录；Basalt 0.7.x 提供自包含 NVFP4 包。详见 [引擎横评](docs/engine-benchmarks.md) 与 [历史记录](docs/engine-selection.md)。
 
 ## 4. 快速开始
 
@@ -208,12 +248,16 @@ README.zh-CN.md              本文件
 README.en.md                 英文完整版
 docs/quantization.md         量化选型细节
 docs/engine-selection.md     引擎选型与失败日志
-docs/benchmarks.md           测试方法与原始数据
+docs/benchmarks.md           llama.cpp 测试方法与原始数据
+docs/engine-benchmarks.md    2026-12-09 四引擎同机横评
 docs/faq.md                  常见问题（中英双语）
-assets/charts/*.svg          8 张对比图表（明/暗双主题）
+assets/charts/*.svg          14 张对比图表（明/暗双主题）
 tools/generate_charts.py     图表生成脚本
 benchmarks/run_bench.py      可复现测试脚本
-benchmarks/results.json      原始结果
+benchmarks/results.json      llama.cpp 原始结果
+benchmarks/results-strata-iq4xs.json
+benchmarks/results-basalt-nvfp4.json
+benchmarks/results-magnitude-nvfp4.json
 scripts/start-qwen4-24g.bat  一键启动
 ```
 
@@ -232,3 +276,7 @@ scripts/start-qwen4-24g.bat  一键启动
 - `Qwen4 engram PLE 显存优化`
 - `llama-server draft-mtp speculative decoding benchmark`
 - `Qwen4 OpenAI API 本地部署`
+- `Qwen4 Strata 0.2.29 UD-IQ4_XS 速度测试`
+- `Qwen4 Basalt NVFP4 5090 Laptop tok/s`
+- `Qwen4 Magnitude NVFP4 基准测试`
+- `Qwen4 llama.cpp Strata Basalt 对比`
