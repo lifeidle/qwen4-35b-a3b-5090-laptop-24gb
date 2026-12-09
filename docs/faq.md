@@ -12,11 +12,11 @@
 
 **EN**: Qwen4 is a brand-new `qwen4exp` architecture (2026-12-03) that needs llama.cpp with PR #33626. The Ollama library page linked from the model card was still 404 at that time. llama.cpp gives immediate access to engram/MTP flags with no model conversion.
 
-## Q3. Strata 和 Basalt 为什么不行？ / Why not Strata or Basalt?
+## Q3. Strata 和 Basalt 现在能用吗？ / Do Strata and Basalt work now?
 
-**中文**：Strata 0.1.55 能生成 Qwen4 pack，但引擎报 `expert geometry is not whole blocks`——它的原生专家路径要求整块专家，UD-IQ4_XS 是动态量化。Basalt 的 Windows 包没带 `tools/convert/convert.py`，无法本地把 GGUF 转成 `.basalt`。详见 [engine-selection.md](engine-selection.md)。
+**中文**：能。2026-12-04 失败的只是旧版 Strata 0.1.55 和旧 Basalt 0.3.3。最新版 **Strata 0.2.29 可以直接加载我们原来的 UD-IQ4_XS GGUF 目录，不用换模型**，实测代码 265 tok/s；**Basalt 0.7.2** 需要换成官方 NVFP4 `.basalt` 包，实测代码 344 tok/s。完整数据见 [engine-benchmarks.md](engine-benchmarks.md)；旧失败记录仅作历史参考，见 [engine-selection.md](engine-selection.md)。
 
-**EN**: Strata 0.1.55 builds a pack but rejects dynamic quant experts (`expert geometry is not whole blocks`). Basalt's Windows archive lacks `tools/convert/convert.py`, so the GGUF cannot be converted locally. See [engine-selection.md](engine-selection.md).
+**EN**: Yes. The 2026-12-04 failures were old Strata 0.1.55 and old Basalt 0.3.3. **Strata 0.2.29 loads our original UD-IQ4_XS GGUF directory directly, with no model change**, and measured 265 tok/s on code. **Basalt 0.7.2** requires the official NVFP4 `.basalt` pack and measured 344 tok/s. See [engine-benchmarks.md](engine-benchmarks.md); the old failures remain in [engine-selection.md](engine-selection.md) as history.
 
 ## Q4. engram / PLE 是什么？ / What is the engram / PLE table?
 
@@ -73,3 +73,10 @@
 **中文**：双击 `scripts/start-qwen4-24g.bat`，然后 `python benchmarks/run_bench.py`。原始数据在 `benchmarks/results.json`，图表可用 `python tools/generate_charts.py` 重建。
 
 **EN**: Double-click `scripts/start-qwen4-24g.bat`, then run `python benchmarks/run_bench.py`. Raw data is in `benchmarks/results.json`; charts can be rebuilt with `python tools/generate_charts.py`.
+
+## Q13. 现在到底该用哪个引擎？ / Which engine should I use now?
+
+**中文**：不换模型就用 **Strata 0.2.29 + UD-IQ4_XS**；愿意换成 NVFP4 包、追求最高速度就用 **Basalt 0.7.2**；追求最简单稳定继续用 **llama.cpp**。Magnitude 0.3.23 在本机没有达到官方估算，不推荐。
+
+**EN**: Keep the current weights → **Strata 0.2.29 + UD-IQ4_XS**. Want the fastest setup and accept a new pack → **Basalt 0.7.2**. Want the simplest stable path → **llama.cpp**. Magnitude 0.3.23 did not reach its published estimate on this laptop.
+
