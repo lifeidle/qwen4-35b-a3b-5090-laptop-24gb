@@ -256,11 +256,11 @@ def vram_chart():
 # 8. Engine decision ---------------------------------------------------------
 def engine_chart():
     w, h = 860, 360
-    p = [head(w, h, "Engine selection — what was tested on this machine")]
+    p = [head(w, h, "Initial engine trial (2026-12-04) — historical baseline")]
     cards = [
         (40, "Strata 0.1.55", "pack built, engine rejected", "expert geometry is not whole blocks", RED),
         (315, "Basalt 0.3.3", "engine present, converter missing", "no tools/convert/convert.py in Win archive", ORANGE),
-        (590, "llama.cpp b12973", "WORKS — chosen", "qwen4exp + MTP + OpenAI API", GREEN),
+        (590, "llama.cpp b12973", "WORKS — chosen then", "qwen4exp + MTP + OpenAI API", GREEN),
     ]
     for x, name, status, detail, color in cards:
         p.append(rect(x, 80, 250, 220, BG, 10, color, 2))
@@ -274,6 +274,175 @@ def engine_chart():
     save("engine-decision.svg", p)
 
 
+# 9-14. Engine benchmark update (2026-12-09) -------------------------------
+def grouped_bars(name, title, groups, series, maxv, ylabel, note, h=470):
+    """Generic grouped bar chart. groups=[label,...]; series=[(name,color,values)]."""
+    w = 900
+    x0, x1, y0, top = 105, 860, h - 95, 92
+    p = [head(w, h, title)]
+    steps = 5
+    for i in range(steps + 1):
+        v = maxv * i / steps
+        yy = y0 - (v / maxv) * (y0 - top)
+        p.append(line(x0, yy, x1, yy, GRID, 1))
+        p.append(txt(x0 - 12, yy + 4, f"{v:,.0f}", 11, MUTED, "end"))
+    p.append(txt(26, (y0 + top) / 2, ylabel, 12, MUTED, "middle"))
+
+    group_w = (x1 - x0) / len(groups)
+    n = len(series)
+    gap = 8
+    bar_w = min(34, (group_w - 50 - gap * (n - 1)) / n)
+    total_w = n * bar_w + (n - 1) * gap
+    for gi, glabel in enumerate(groups):
+        center = x0 + group_w * (gi + 0.5)
+        for si, (sname, color, vals) in enumerate(series):
+            v = vals[gi]
+            bh = max(1, v / maxv * (y0 - top))
+            x = center - total_w / 2 + si * (bar_w + gap)
+            p.append(rect(x, y0 - bh, bar_w, bh, color, 4))
+            p.append(txt(x + bar_w / 2, y0 - bh - 7, f"{v:,.0f}", 10, color, "middle", "700"))
+        for k, part in enumerate(str(glabel).split("\n")):
+            p.append(txt(center, y0 + 24 + k * 15, part, 12, TEXT, "middle"))
+
+    lx = x0
+    for sname, color, _ in series:
+        p.append(rect(lx, 58, 12, 12, color, 3))
+        p.append(txt(lx + 18, 69, sname, 11, TEXT))
+        lx += 22 + len(sname) * 7
+    p.append(txt(x0, h - 24, note, 11, MUTED))
+    save(name, p)
+
+
+def engine_decode_chart():
+    grouped_bars(
+        "engine-decode-comparison.svg",
+        "Decode speed by engine — same RTX 5090 Laptop 24GB, 32K context",
+        ["reasoning_off", "reasoning_low", "reasoning_high"],
+        [
+            ("llama.cpp UD-IQ4_XS", BLUE, [133.4, 148.6, 157.3]),
+            ("Strata UD-IQ4_XS", GREEN, [258.7, 262.2, 265.0]),
+            ("Basalt NVFP4", ORANGE, [344.0, 304.2, 335.5]),
+            ("Magnitude NVFP4", PURPLE, [105.9, 130.5, 137.0]),
+        ],
+        360, "decode tok/s",
+        "llama.cpp/Strata keep UD-IQ4_XS; Basalt/Magnitude use their own NVFP4 packs. Not a pure engine A/B.",
+    )
+
+
+def engine_prefill_chart():
+    grouped_bars(
+        "engine-prefill-comparison.svg",
+        "Prompt processing by engine — RTX 5090 Laptop 24GB, 32K context",
+        ["2K tokens", "8K tokens", "16K tokens", "30K tokens"],
+        [
+            ("llama.cpp UD-IQ4_XS", BLUE, [3391, 4033, 4009, 3766]),
+            ("Strata UD-IQ4_XS", GREEN, [4960, 5699, 5819, 5926]),
+            ("Basalt NVFP4", ORANGE, [8549, 15706, 15736, 15661]),
+            ("Magnitude NVFP4", PURPLE, [1331, 3566, 2795, 1782]),
+        ],
+        16000, "prefill tok/s",
+        "Basalt's NVFP4 pack has the fastest prompt path; Magnitude's official 14.7k tok/s was not reproduced here.",
+    )
+
+
+def engine_concurrency_chart():
+    grouped_bars(
+        "engine-concurrency-comparison.svg",
+        "Aggregate throughput under concurrency — same benchmark suite",
+        ["1 request", "2 requests", "4 requests"],
+        [
+            ("llama.cpp UD-IQ4_XS", BLUE, [122.7, 146.5, 156.3]),
+            ("Strata UD-IQ4_XS", GREEN, [149.2, 174.8, 190.8]),
+            ("Basalt NVFP4", ORANGE, [163.2, 244.3, 325.7]),
+            ("Magnitude NVFP4", PURPLE, [57.7, 76.5, 90.8]),
+        ],
+        350, "aggregate decode tok/s",
+        "Short Chinese writing prompts. Basalt scales best; Magnitude queuing/scheduling is the weakest here.",
+    )
+
+
+def engine_pack_chart():
+    w, h = 900, 460
+    p = [head(w, h, "Model packs and VRAM footprint — what each engine actually loaded")]
+    rows = [
+        ("llama.cpp · UD-IQ4_XS", "32.0 GB", "20,960 MiB", "85.7%", BLUE),
+        ("Strata · UD-IQ4_XS", "32.0 GB", "21,990–22,024 MiB", "89.9–90.0%", GREEN),
+        ("Basalt · NVFP4", "34.4 GB", "21,254–22,214 MiB", "88.4–90.8%", ORANGE),
+        ("Magnitude · NVFP4", "44.8 GB", "22,164–22,290 MiB", "90.6–91.1%", PURPLE),
+    ]
+    x0, top, rowh = 330, 86, 78
+    p.append(txt(x0 - 14, 72, "on disk", 11, MUTED, "end"))
+    p.append(txt(590, 72, "peak VRAM", 11, MUTED, "end"))
+    p.append(txt(810, 72, "utilisation", 11, MUTED, "end"))
+    for i, (name, disk, vram, pct, color) in enumerate(rows):
+        y = top + i * rowh
+        p.append(rect(28, y, 820, 58, CHIP, 8))
+        p.append(rect(28, y, 7, 58, color, 3))
+        p.append(txt(48, y + 27, name, 13, color, "start", "700"))
+        p.append(txt(48, y + 46, "GGUF / pack + PLE placement differ by engine", 11, MUTED))
+        p.append(txt(x0 + 160, y + 36, disk, 13, TEXT, "end"))
+        p.append(txt(590 + 160, y + 36, vram, 12, TEXT, "end"))
+        p.append(txt(810 + 30, y + 36, pct, 12, MUTED, "end"))
+    p.append(txt(28, h - 26, "All four fit 24GB, but Basalt/Magnitude require a different quant pack; Strata keeps the original UD-IQ4_XS GGUF.", 11, MUTED))
+    save("engine-pack-vram.svg", p)
+
+
+def engine_quality_chart():
+    w, h = 900, 520
+    p = [head(w, h, "Quality evidence — different suites, do not compare percentages directly")]
+    cards = [
+        (28, "UD-IQ4_XS", GREEN, [
+            "Unsloth 300-question eval: 95.2%",
+            "BF16 reference: 95.3%",
+            "KLD 0.0532 · Top-1 91.83%",
+            "Best 24GB GGUF balance",
+        ]),
+        (318, "Basalt NVFP4", ORANGE, [
+            "vs vLLM BF16, 417 conversations",
+            "KLD 0.0711 · Top-1 93.67%",
+            "Code 97.62% · reasoning 97.79%",
+            "Chat / multilingual ≈91%",
+        ]),
+        (608, "Magnitude NVFP4", PURPLE, [
+            "RadixArk upstream task scores",
+            "GSM8K 98.5% vs BF16 99.0%",
+            "AIME 2025 88.33% = BF16",
+            "No same-suite KLD published",
+        ]),
+    ]
+    for x, name, color, lines in cards:
+        p.append(rect(x, 86, 264, 330, BG, 10, color, 2))
+        p.append(rect(x, 86, 264, 44, color, 10))
+        p.append(rect(x, 114, 264, 16, color, 0))
+        p.append(txt(x + 132, 115, name, 15, ONCOLOR, "middle", "700"))
+        for k, line_text in enumerate(lines):
+            p.append(txt(x + 18, 164 + k * 48, line_text[:36], 11, TEXT))
+    p.append(rect(28, 446, 844, 44, WARN, 8, ORANGE, 1))
+    p.append(txt(450, 474, "Rule of thumb: NVFP4 packs are faster; UD-IQ4_XS remains the safest quality/size default on 24GB.", 12, ORANGE, "middle", "700"))
+    save("engine-quality-evidence.svg", p)
+
+
+def engine_ranking_chart():
+    w, h = 900, 430
+    p = [head(w, h, "Final recommendation — RTX 5090 Laptop 24GB, 2026-12-09")]
+    rows = [
+        ("Fastest overall", "Basalt 0.7.2 + NVFP4", "344 tok/s code · 15.7k tok/s prefill · 326 tok/s @ c=4", ORANGE),
+        ("No model swap", "Strata 0.2.29 + UD-IQ4_XS", "265 tok/s code · 5.9k tok/s prefill · 191 tok/s @ c=4", GREEN),
+        ("Simplest / most stable", "llama.cpp + UD-IQ4_XS", "157 tok/s code · 4.0k tok/s prefill · OpenAI API", BLUE),
+        ("Not recommended here", "Magnitude 0.3.23 + NVFP4", "137 tok/s code · 1.8k tok/s @ 30K · estimate missed", GREY),
+    ]
+    x0, top, rowh = 30, 82, 76
+    for i, (rank, engine, detail, color) in enumerate(rows):
+        y = top + i * rowh
+        p.append(rect(x0, y, 840, 62, CHIP, 8))
+        p.append(rect(x0, y, 8, 62, color, 3))
+        p.append(txt(x0 + 26, y + 24, rank, 11, MUTED, "start", "700"))
+        p.append(txt(x0 + 26, y + 45, engine, 14, color, "start", "700"))
+        p.append(txt(x0 + 360, y + 37, detail, 12, TEXT))
+    p.append(txt(x0, h - 24, "Speed winner changes the quantization. Keeping UD-IQ4_XS makes Strata the practical winner.", 11, MUTED))
+    save("engine-ranking.svg", p)
+
+
 def generate_all():
     prefill_chart()
     decode_chart()
@@ -283,6 +452,12 @@ def generate_all():
     public_comparison_chart()
     vram_chart()
     engine_chart()
+    engine_decode_chart()
+    engine_prefill_chart()
+    engine_concurrency_chart()
+    engine_pack_chart()
+    engine_quality_chart()
+    engine_ranking_chart()
 
 
 if __name__ == "__main__":
