@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B 在 RTX 5090 Laptop 24GB 上的本地部署与实测
 
-[自动语言版 / Auto language](https://lifeidle.github.io/Qwen4-35B-A3B-5090-Laptop-24GB/) · [English version](README.en.md) · [返回双语首页 / Back to bilingual home](README.md)
+[自动语言版 / Auto language](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [English version](README.en.md) · [返回双语首页 / Back to bilingual home](README.md)
 
 ## 关键数据（置顶）
 
