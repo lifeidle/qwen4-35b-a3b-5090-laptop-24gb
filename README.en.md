@@ -6,20 +6,58 @@
 
 | Item | Result |
 |---|---|
-| **Model** | `Qwen4-35B-A3B` · **UD-IQ4_XS** (Unsloth Dynamic GGUF, 2 shards, ~30 GB) |
-| **Engine** | **llama.cpp b12973** (nightly, Windows x64, CUDA 13.5) |
 | **Hardware** | RTX 5090 **Laptop 24GB** (24,463 MiB) + 63.4 GiB RAM |
-| **VRAM** | **20,960 / 24,463 MiB (85.7%)** |
-| **Prefill** | **3,391–4,033 tok/s** (2K–16K); **3,766 tok/s** at 30K |
-| **Decode** | Short chat **84–90 tok/s**; code/reasoning **133–157 tok/s** |
-| **Best** | **157.3 tok/s**, 611 tokens in 4.05 s (code task, `reasoning_high`) |
-| **MTP gain** | **+22.5%** (148.6 vs 121.3 tok/s, same task on/off) |
-| **Concurrency** | 1 / 2 / 4 requests → **123 / 147 / 156 tok/s** aggregate |
-| **API** | `http://127.0.0.1:8082/v1` (OpenAI-compatible) |
+| **Fastest without changing weights** | **Strata 0.2.29 + UD-IQ4_XS**: **265 tok/s** code, **5,926 tok/s** 30K prefill |
+| **Fastest overall** | **Basalt 0.7.2 + NVFP4**: **344 tok/s** code, **15,736 tok/s** 16K prefill |
+| **Stable baseline** | **llama.cpp b12973 + UD-IQ4_XS**: **157 tok/s** code, **3,766 tok/s** 30K prefill |
+| **Best GGUF quant** | **UD-IQ4_XS**: 20.5 GB weights, 95.2% eval accuracy vs 95.3% BF16 |
+| **Magnitude NVFP4** | **137 tok/s** best code result on this laptop; below its published estimate |
+| **VRAM** | llama.cpp **20,960 MiB (85.7%)**; Strata **~22.0 GB**; Basalt **~22.2 GB** |
+| **APIs** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
+
+> **2026-12-09 update**: the original conclusion was llama.cpp. We then benchmarked current Strata, Basalt 0.7.2 NVFP4 and Magnitude 0.3.23 NVFP4 on the same machine. See [docs/engine-benchmarks.md](docs/engine-benchmarks.md).
 
 ---
 
-## Charts
+## 2026-12-09 engine benchmark update
+
+**Stay on UD-IQ4_XS → Strata. Switch to NVFP4 → Basalt.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-ranking.svg">
+  <img src="assets/charts/engine-ranking.svg" alt="Final engine recommendation">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-decode-comparison.svg">
+  <img src="assets/charts/engine-decode-comparison.svg" alt="Decode comparison across engines">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-prefill-comparison.svg">
+  <img src="assets/charts/engine-prefill-comparison.svg" alt="Prefill comparison across engines">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-concurrency-comparison.svg">
+  <img src="assets/charts/engine-concurrency-comparison.svg" alt="Concurrency comparison across engines">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-pack-vram.svg">
+  <img src="assets/charts/engine-pack-vram.svg" alt="Model packs and VRAM footprint">
+</picture>
+
+**Quality metrics come from different suites — do not compare the percentages directly.**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-quality-evidence.svg">
+  <img src="assets/charts/engine-quality-evidence.svg" alt="Quality evidence by quantization">
+</picture>
+
+---
+
+## Baseline charts (original llama.cpp run)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/prefill-by-length.svg">
@@ -56,9 +94,11 @@
   <img src="assets/charts/vram-budget.svg" alt="VRAM budget">
 </picture>
 
+Initial engine trial (history):
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/engine-decision.svg">
-  <img src="assets/charts/engine-decision.svg" alt="Engine decision">
+  <img src="assets/charts/engine-decision.svg" alt="Initial engine decision">
 </picture>
 
 ---
@@ -93,16 +133,16 @@ Qwen4-35B-A3B is more than "35B": besides 35B MoE weights (3B active per token) 
 3. The engram is separable: shard 2 is the PLE table; `-ot per_layer_token_embd=CPU --lazy-mode on` keeps it in host RAM and reads rows on demand.
 4. The MTP head is packed into shard 1, so no separate drafter download is needed.
 
-## 3. Why llama.cpp
+## 3. Engine selection — 2026-12-09 final result
 
-| Engine | Location | Outcome |
+| Goal | Winner | Measured result |
 |---|---|---|
-| Strata | `D:\Strata`, engine 0.1.55 | **Incompatible.** Its tools built a Qwen4 pack, but the engine aborts with `native experts: expert geometry is not whole blocks`. Strata's native expert path needs whole-block experts; UD-IQ4_XS is dynamic. |
-| Basalt | `D:\Strata\basalt-win\basalt-v0.3.3-windows-x64` | Engine present, but the Windows archive ships **no `tools/convert/convert.py`** — cannot convert the GGUF locally. |
-| Bundled llama.cpp | `~/.unsloth/llama.cpp`, b10840 (2026-09) | Too old; Qwen4 landed in PR #33626 on 2026-12-03. |
-| **Official llama.cpp b12973** | downloaded to `runtime/bin` | **Works.** First nightly with Qwen4; Unsloth's own guide uses llama.cpp. |
+| **Keep the existing UD-IQ4_XS weights** | **Strata 0.2.29** | 265 tok/s code; 5,926 tok/s 30K prefill; 191 tok/s aggregate at c=4 |
+| **Maximum speed, willing to switch pack** | **Basalt 0.7.2 NVFP4** | 344 tok/s code; 15,736 tok/s 16K prefill; 326 tok/s aggregate at c=4 |
+| **Simple, stable, broadly compatible** | **llama.cpp b12973 UD-IQ4_XS** | 157 tok/s code; 3,766 tok/s 30K prefill; OpenAI API works out of the box |
+| **Not recommended on this laptop** | Magnitude 0.3.23 NVFP4 | 137 tok/s best code result; 1,782 tok/s 30K prefill; estimate ~192 tok/s was not reached |
 
-llama.cpp also provides an OpenAI-compatible server, Jinja chat template with reasoning control, Q8 KV cache, and MTP speculative decoding — exactly the switches this model needs.
+The original 2026-12-04 trial used old Strata 0.1.55 and old Basalt 0.3.3: Strata rejected dynamic quant expert geometry and the Basalt Windows archive lacked the converter. Those findings are now historical. Strata 0.2.26+ officially supports Qwen4 and can load the original GGUF directory directly; Basalt 0.7.x ships self-contained NVFP4 packs. See [engine benchmarks](docs/engine-benchmarks.md) and [engine history](docs/engine-selection.md).
 
 ## 4. Quick start
 
@@ -206,12 +246,16 @@ README.zh-CN.md              full Chinese README
 README.en.md                 this file
 docs/quantization.md         why this quant
 docs/engine-selection.md     engine trials and exact errors
-docs/benchmarks.md           methodology and raw data
+docs/benchmarks.md           llama.cpp methodology and raw data
+docs/engine-benchmarks.md    2026-12-09 four-engine cross-benchmark
 docs/faq.md                  FAQ (bilingual)
-assets/charts/*.svg          8 comparison charts (light/dark themes)
+assets/charts/*.svg          14 comparison charts (light/dark themes)
 tools/generate_charts.py     chart generator
 benchmarks/run_bench.py      reproducible benchmark script
-benchmarks/results.json      raw measurements
+benchmarks/results.json      raw llama.cpp measurements
+benchmarks/results-strata-iq4xs.json
+benchmarks/results-basalt-nvfp4.json
+benchmarks/results-magnitude-nvfp4.json
 scripts/start-qwen4-24g.bat  one-click launcher
 ```
 
@@ -230,3 +274,7 @@ scripts/start-qwen4-24g.bat  one-click launcher
 - `Qwen4 engram PLE VRAM optimization`
 - `llama-server draft-mtp speculative decoding benchmark`
 - `Qwen4 OpenAI-compatible API local`
+- `Qwen4 Strata 0.2.29 UD-IQ4_XS benchmark`
+- `Qwen4 Basalt NVFP4 5090 Laptop tok/s`
+- `Qwen4 Magnitude NVFP4 benchmark`
+- `Qwen4 llama.cpp vs Strata vs Basalt`
