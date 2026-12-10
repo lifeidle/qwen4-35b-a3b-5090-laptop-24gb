@@ -16,7 +16,7 @@ This report covers Basalt 0.7.2 + the NVFP4 pack on one machine. All 72 combinat
 - Aggregate throughput = sum(completion tokens) / full round wall time
 - Engine per-request decode comes from Basalt `timings.predicted_per_second`, so it excludes prompt/HTTP overhead and can be higher than wall-based aggregate.
 
-Raw data: [`basalt-matrix.json`](../benchmarks/basalt-matrix.json), [`basalt-matrix.csv`](../benchmarks/basalt-matrix.csv), [`basalt-matrix-rounds.csv`](../benchmarks/basalt-matrix-rounds.csv).
+Raw data: [`basalt-matrix.json`](benchmarks/basalt-matrix.json), [`basalt-matrix.csv`](benchmarks/basalt-matrix.csv), [`basalt-matrix-rounds.csv`](benchmarks/basalt-matrix-rounds.csv).
 
 ## 2. 最终推荐 / Recommendation
 
@@ -67,7 +67,7 @@ MTP was only run at the two most useful deployment shapes. It is slower than DFl
 | 1 | 374.4 | 315.8 | -15.7% | 0.719 |
 | 8 | 829.5 | 527.0 | -36.5% | 0.739 |
 
-Full data: [`basalt-mtp-reference.json`](../benchmarks/basalt-mtp-reference.json).
+Full data: [`basalt-mtp-reference.json`](benchmarks/basalt-mtp-reference.json).
 
 ## 6. Long context / 长上下文
 
