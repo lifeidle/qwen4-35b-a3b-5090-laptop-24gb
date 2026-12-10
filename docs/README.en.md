@@ -1,6 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/hero-summary.svg">
+  <img src="assets/charts/hero-summary.svg" alt="Qwen4 on RTX 5090 Laptop 24GB — fastest measured aggregate decode: 829.5 tok/s">
+</picture>
+
 # Qwen4-35B-A3B on RTX 5090 Laptop 24GB — local deployment & measurements
 
-[Auto language page](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [中文完整版](README.zh-CN.md) · [Bilingual home](README.md)
+[Auto language page](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [中文完整版](README.zh-CN.md) · [Repository home](https://github.com/lifeidle/qwen4-35b-a3b-5090-laptop-24gb)
 
 ## Key facts (at a glance)
 
@@ -15,9 +20,9 @@
 | **VRAM** | llama.cpp **20,960 MiB (85.7%)**; Strata **~22.0 GB**; Basalt **~22.2 GB** |
 | **APIs** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
 
-> **2026-12-09 update**: the original conclusion was llama.cpp. We then benchmarked current Strata, Basalt 0.7.2 NVFP4 and Magnitude 0.3.23 NVFP4 on the same machine. See [docs/engine-benchmarks.md](docs/engine-benchmarks.md).
+> **2026-12-09 update**: the original conclusion was llama.cpp. We then benchmarked current Strata, Basalt 0.7.2 NVFP4 and Magnitude 0.3.23 NVFP4 on the same machine. See [docs/engine-benchmarks.md](engine-benchmarks.md).
 >
-> **2026-12-10 matrix update**: Basalt NVFP4 completed an **8 concurrency × 9 spec = 72 combination** matrix, five rounds each. **8 concurrent requests / DFlash2 spec 6 reached 829.5 tok/s aggregate**; single request **spec 8 reached 374.4 tok/s**. **1M context passed**. See [docs/basalt-matrix.md](docs/basalt-matrix.md).
+> **2026-12-10 matrix update**: Basalt NVFP4 completed an **8 concurrency × 9 spec = 72 combination** matrix, five rounds each. **8 concurrent requests / DFlash2 spec 6 reached 829.5 tok/s aggregate**; single request **spec 8 reached 374.4 tok/s**. **1M context passed**. See [docs/basalt-matrix.md](basalt-matrix.md).
 
 ---
 
@@ -144,7 +149,7 @@ Qwen4-35B-A3B is more than "35B": besides 35B MoE weights (3B active per token) 
 | **Simple, stable, broadly compatible** | **llama.cpp b12973 UD-IQ4_XS** | 157 tok/s code; 3,766 tok/s 30K prefill; OpenAI API works out of the box |
 | **Not recommended on this laptop** | Magnitude 0.3.23 NVFP4 | 137 tok/s best code result; 1,782 tok/s 30K prefill; estimate ~192 tok/s was not reached |
 
-The original 2026-12-04 trial used old Strata 0.1.55 and old Basalt 0.3.3: Strata rejected dynamic quant expert geometry and the Basalt Windows archive lacked the converter. Those findings are now historical. Strata 0.2.26+ officially supports Qwen4 and can load the original GGUF directory directly; Basalt 0.7.x ships self-contained NVFP4 packs. See [engine benchmarks](docs/engine-benchmarks.md) and [engine history](docs/engine-selection.md).
+The original 2026-12-04 trial used old Strata 0.1.55 and old Basalt 0.3.3: Strata rejected dynamic quant expert geometry and the Basalt Windows archive lacked the converter. Those findings are now historical. Strata 0.2.26+ officially supports Qwen4 and can load the original GGUF directory directly; Basalt 0.7.x ships self-contained NVFP4 packs. See [engine benchmarks](engine-benchmarks.md) and [engine history](engine-selection.md).
 
 ## 4. Quick start
 
