@@ -443,6 +443,137 @@ def engine_ranking_chart():
     save("engine-ranking.svg", p)
 
 
+# 15-19. Basalt matrix update -------------------------------------------------
+def _matrix_data():
+    import json
+    root = Path(__file__).resolve().parents[1]
+    matrix = json.loads((root / "benchmarks/basalt-matrix.json").read_text(encoding="utf-8"))
+    mtp = json.loads((root / "benchmarks/basalt-mtp-reference.json").read_text(encoding="utf-8"))
+    long = json.loads((root / "benchmarks/basalt-long-context.json").read_text(encoding="utf-8"))
+    return matrix, mtp, long
+
+
+def basalt_matrix_heatmap():
+    matrix, _, _ = _matrix_data()
+    rows = {(r["concurrency"], r["spec"]): r["aggregate_decode_tps"]["median"] for r in matrix["results"]}
+    best = {}
+    for c in range(1, 9):
+        best[c] = max(range(9), key=lambda s: rows[(c, s)])
+    w, h = 900, 500
+    p = [head(w, h, "Basalt NVFP4 — aggregate decode tok/s by concurrency and DFlash2 spec")]
+    x0, y0, cw, ch = 150, 104, 78, 40
+    for s in range(9):
+        p.append(txt(x0 + cw * (s + 0.5), y0 - 14, f"spec {s}", 11, MUTED, "middle"))
+    for c in range(1, 9):
+        y = y0 + (c - 1) * ch
+        p.append(txt(x0 - 18, y + ch / 2 + 4, f"c={c}", 12, TEXT, "end"))
+        for s in range(9):
+            v = rows[(c, s)]
+            fill = CHIP if v < 250 else BLUE if v < 450 else ORANGE if v < 650 else GREEN
+            stroke = GREEN if best[c] == s else None
+            p.append(rect(x0 + cw * s, y, cw - 4, ch - 4, fill, 5, stroke, 2 if stroke else 1))
+            fg = TEXT if fill == CHIP else ONCOLOR
+            p.append(txt(x0 + cw * (s + 0.5), y + ch / 2 + 4, f"{v:.0f}", 11, fg, "middle", "700"))
+    lx = x0
+    for label, color in [("<250", CHIP), ("250–449", BLUE), ("450–649", ORANGE), (">=650", GREEN)]:
+        p.append(rect(lx, 456, 14, 14, color, 3))
+        p.append(txt(lx + 20, 468, label, 11, TEXT))
+        lx += 100
+    p.append(txt(30, 44, "Green outline = best spec for that concurrency. spec 0/1 = drafting off.", 11, MUTED))
+    save("basalt-matrix-heatmap.svg", p)
+
+
+def basalt_best_per_concurrency():
+    matrix, _, _ = _matrix_data()
+    groups, vals = [], []
+    for c in range(1, 9):
+        r = max((x for x in matrix["results"] if x["concurrency"] == c), key=lambda x: x["aggregate_decode_tps"]["median"])
+        groups.append(f"c{c}\nspec{r['spec']}")
+        vals.append(r["aggregate_decode_tps"]["median"])
+    grouped_bars(
+        "basalt-best-per-concurrency.svg",
+        "Best DFlash2 spec at each concurrency — aggregate tok/s",
+        groups,
+        [("best aggregate", BLUE, vals)],
+        900,
+        "aggregate tok/s",
+        "Median of five measured rounds. Higher concurrency uses multiple simultaneous requests.",
+        h=460,
+    )
+
+
+def basalt_spec_sweep():
+    matrix, _, _ = _matrix_data()
+    rows = {(r["concurrency"], r["spec"]): r["aggregate_decode_tps"]["median"] for r in matrix["results"]}
+    grouped_bars(
+        "basalt-spec-sweep.svg",
+        "DFlash2 spec sweep at 1 / 4 / 8 concurrent requests",
+        [f"spec {s}" for s in range(9)],
+        [
+            ("c=1", BLUE, [rows[(1, s)] for s in range(9)]),
+            ("c=4", ORANGE, [rows[(4, s)] for s in range(9)]),
+            ("c=8", GREEN, [rows[(8, s)] for s in range(9)]),
+        ],
+        900,
+        "aggregate tok/s",
+        "spec 0/1 disables drafting. spec 6–8 are the useful range on this machine.",
+        h=470,
+    )
+
+
+def basalt_mtp_reference():
+    matrix, mtp, _ = _matrix_data()
+    rows = {(r["concurrency"], r["spec"]): r["aggregate_decode_tps"]["median"] for r in matrix["results"]}
+    mtp_rows = {r["concurrency"]: r["aggregate_decode_tps"]["median"] for r in mtp["results"]}
+    grouped_bars(
+        "basalt-mtp-reference.svg",
+        "DFlash2 versus MTP — reference at the best deployment shapes",
+        ["c1 / spec 8", "c8 / spec 6"],
+        [
+            ("DFlash2", GREEN, [rows[(1, 8)], rows[(8, 6)]]),
+            ("MTP", PURPLE, [mtp_rows[1], mtp_rows[8]]),
+        ],
+        900,
+        "aggregate tok/s",
+        "MTP is slower at both shapes: about -16% single stream and -36% at eight concurrent requests.",
+        h=420,
+    )
+
+
+def basalt_long_context():
+    _, _, long = _matrix_data()
+    data = [(r["actual_prompt_tokens"], r["prompt_tps"], r["decode_tps"]) for r in long["results"]]
+    labels = [f"{n/1024:.0f}K" if n < 1_000_000 else "1M" for n, _, _ in data]
+    w, h = 900, 540
+    p = [head(w, h, "Long context on RTX 5090 Laptop — 32K to 1M tokens")]
+    x0, x1 = 90, 830
+    top_y0, top_y1 = 250, 80
+    bot_y0, bot_y1 = 490, 320
+    p.append(txt(30, 172, "prefill tok/s", 12, MUTED, "middle"))
+    p.append(txt(30, 410, "decode tok/s", 12, MUTED, "middle"))
+    for v in (0, 5000, 10000, 15000):
+        yy = top_y0 - v / 16000 * (top_y0 - top_y1)
+        p.append(line(x0, yy, x1, yy, GRID, 1))
+        p.append(txt(x0 - 10, yy + 4, f"{v:,}", 10, MUTED, "end"))
+    for v in (0, 150, 300, 450):
+        yy = bot_y0 - v / 500 * (bot_y0 - bot_y1)
+        p.append(line(x0, yy, x1, yy, GRID, 1))
+        p.append(txt(x0 - 10, yy + 4, str(v), 10, MUTED, "end"))
+    n = len(data)
+    for i, (label, (_, prefill, decode)) in enumerate(zip(labels, data)):
+        cx = x0 + (i + 0.5) * (x1 - x0) / n
+        bw = 58
+        bh = prefill / 16000 * (top_y0 - top_y1)
+        p.append(rect(cx - bw / 2, top_y0 - bh, bw, bh, BLUE, 4))
+        p.append(txt(cx, top_y0 - bh - 8, f"{prefill:,.0f}", 10, BLUE, "middle", "700"))
+        bh2 = decode / 500 * (bot_y0 - bot_y1)
+        p.append(rect(cx - bw / 2, bot_y0 - bh2, bw, bh2, GREEN, 4))
+        p.append(txt(cx, bot_y0 - bh2 - 8, f"{decode:.0f}", 10, GREEN, "middle", "700"))
+        p.append(txt(cx, 510, label, 11, TEXT, "middle"))
+    p.append(txt(x0, 292, "All requests passed; 1M means 1,048,446 actual prompt tokens (target 1,048,400).", 11, MUTED))
+    save("basalt-long-context.svg", p)
+
+
 def generate_all():
     prefill_chart()
     decode_chart()
@@ -458,6 +589,11 @@ def generate_all():
     engine_pack_chart()
     engine_quality_chart()
     engine_ranking_chart()
+    basalt_matrix_heatmap()
+    basalt_best_per_concurrency()
+    basalt_spec_sweep()
+    basalt_mtp_reference()
+    basalt_long_context()
 
 
 if __name__ == "__main__":
