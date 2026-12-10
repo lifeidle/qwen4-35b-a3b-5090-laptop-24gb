@@ -16,6 +16,8 @@
 | **APIs** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
 
 > **2026-12-09 update**: the original conclusion was llama.cpp. We then benchmarked current Strata, Basalt 0.7.2 NVFP4 and Magnitude 0.3.23 NVFP4 on the same machine. See [docs/engine-benchmarks.md](docs/engine-benchmarks.md).
+>
+> **2026-12-10 matrix update**: Basalt NVFP4 completed an **8 concurrency × 9 spec = 72 combination** matrix, five rounds each. **8 concurrent requests / DFlash2 spec 6 reached 829.5 tok/s aggregate**; single request **spec 8 reached 374.4 tok/s**. **1M context passed**. See [docs/basalt-matrix.md](docs/basalt-matrix.md).
 
 ---
 
@@ -248,14 +250,19 @@ docs/quantization.md         why this quant
 docs/engine-selection.md     engine trials and exact errors
 docs/benchmarks.md           llama.cpp methodology and raw data
 docs/engine-benchmarks.md    2026-12-09 four-engine cross-benchmark
+docs/basalt-matrix.md        2026-12-10 concurrency x spec matrix and 1M context
 docs/faq.md                  FAQ (bilingual)
-assets/charts/*.svg          14 comparison charts (light/dark themes)
+assets/charts/*.svg          19 comparison charts (light/dark themes)
 tools/generate_charts.py     chart generator
 benchmarks/run_bench.py      reproducible benchmark script
+benchmarks/basalt_matrix.py  Basalt matrix harness
 benchmarks/results.json      raw llama.cpp measurements
 benchmarks/results-strata-iq4xs.json
 benchmarks/results-basalt-nvfp4.json
 benchmarks/results-magnitude-nvfp4.json
+benchmarks/basalt-matrix.json / .csv / -rounds.csv
+benchmarks/basalt-mtp-reference.json
+benchmarks/basalt-long-context.json
 scripts/start-qwen4-24g.bat  one-click launcher
 ```
 
