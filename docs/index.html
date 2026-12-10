@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qwen4-35B-A3B · RTX 5090 Laptop 24GB — auto language</title>
-<meta name="description" content="Qwen4-35B-A3B engine benchmarks on RTX 5090 Laptop 24GB: llama.cpp, Strata, Basalt NVFP4 and Magnitude NVFP4 compared. Strata reaches 265 tok/s on existing UD-IQ4_XS; Basalt NVFP4 reaches 344 tok/s. Bilingual charts and raw data.">
+<meta name="description" content="Qwen4-35B-A3B on RTX 5090 Laptop 24GB: Basalt NVFP4 reaches 829.5 tok/s aggregate decode at 8 concurrent requests with DFlash2 spec 6. Full 72-config matrix, 1M context, bilingual charts and raw data.">
 <meta name="keywords" content="Qwen4, Qwen4-35B-A3B, UD-IQ4_XS, GGUF, llama.cpp, Strata, Basalt, Magnitude, NVFP4, RTX 5090, 24GB VRAM, local LLM, engine benchmark, tokens per second, MTP, DFlash2, engram, quantization, Chinese">
 <meta property="og:title" content="Qwen4-35B-A3B on RTX 5090 Laptop 24GB — four-engine benchmark">
-<meta property="og:description" content="Same laptop, same suite: Strata 265 tok/s with UD-IQ4_XS; Basalt NVFP4 344 tok/s; llama.cpp 157 tok/s; Magnitude NVFP4 137 tok/s.">
+<meta property="og:description" content="Fastest measured on this laptop: Basalt NVFP4, 8 concurrent requests + DFlash2 spec 6, 829.5 tok/s aggregate decode.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/">
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -30,9 +30,17 @@
   pre { background:var(--chip); padding:14px; border-radius:8px; overflow:auto; }
   a { color:var(--accent); }
   .loading { color:var(--muted); }
+  .hero-top { max-width:1000px; margin:0 auto; padding:16px 20px 0; }
+  .hero-top img { width:100%; display:block; }
 </style>
 </head>
 <body>
+<div class="hero-top">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/hero-summary.svg">
+    <img src="assets/charts/hero-summary.svg" alt="Qwen4 RTX 5090 Laptop 24GB — fastest aggregate decode 829.5 tok/s">
+  </picture>
+</div>
 <header>
   <b>Qwen4-35B-A3B · RTX 5090 Laptop 24GB</b>
   <span class="spacer"></span>
@@ -70,6 +78,7 @@
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.text();
   }).then(function (md) {
+    md = md.replace(/^<picture>[\s\S]*?<\/picture>\s*/i, '');
     md = md.replace(/!\[([^\]]*)\]\((assets\/charts\/([^)]+\.svg))\)/g, function (m, alt, path, name) {
       return '<picture><source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/' + name + '"><img src="' + path + '" alt="' + alt + '"></picture>';
     });
