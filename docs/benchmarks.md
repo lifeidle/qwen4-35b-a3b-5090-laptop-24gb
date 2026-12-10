@@ -5,7 +5,7 @@
 ## Setup
 
 - Server: `llama-server.exe` from llama.cpp `b12973`, Windows x64 CUDA 13.5.
-- Launch flags: see [`scripts/start-qwen4-24g.bat`](../scripts/start-qwen4-24g.bat). MTP depth 1, Q8 KV, 32K context, engram on CPU.
+- Launch flags: see [`scripts/start-qwen4-24g.bat`](scripts/start-qwen4-24g.bat). MTP depth 1, Q8 KV, 32K context, engram on CPU.
 - Client: Python 3.13 `urllib.request` posting to `http://127.0.0.1:8082/v1/chat/completions`.
 - Timing source: llama-server's `timings` object (`prompt_per_second`, `predicted_per_second`, `draft_n`, `draft_n_accepted`). Wall-clock time from Python was recorded alongside for sanity.
 - VRAM: `nvidia-smi --query-gpu=memory.used,memory.total`.
@@ -35,7 +35,7 @@
 }
 ```
 
-The machine-readable source of truth for the baseline is [`results.json`](../benchmarks/results.json). Cross-engine sources are [`results-strata-iq4xs.json`](../benchmarks/results-strata-iq4xs.json), [`results-basalt-nvfp4.json`](../benchmarks/results-basalt-nvfp4.json), and [`results-magnitude-nvfp4.json`](../benchmarks/results-magnitude-nvfp4.json).
+The machine-readable source of truth for the baseline is [`results.json`](benchmarks/results.json). Cross-engine sources are [`results-strata-iq4xs.json`](benchmarks/results-strata-iq4xs.json), [`results-basalt-nvfp4.json`](benchmarks/results-basalt-nvfp4.json), and [`results-magnitude-nvfp4.json`](benchmarks/results-magnitude-nvfp4.json).
 
 ## How to read these numbers
 
