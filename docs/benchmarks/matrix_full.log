@@ -1,0 +1,504 @@
+START c=1 spec=0 2026-12-10T00:18:08.736533+00:00
+  round 1/5: agg=163.8 ok=1/1
+  round 2/5: agg=170.4 ok=1/1
+  round 3/5: agg=163.2 ok=1/1
+  round 4/5: agg=170.6 ok=1/1
+  round 5/5: agg=167.2 ok=1/1
+DONE c=1 spec=0 ok=True 2026-12-10T00:19:05.335309+00:00
+START c=1 spec=1 2026-12-10T00:19:05.338575+00:00
+  round 1/5: agg=157.3 ok=1/1
+  round 2/5: agg=163.4 ok=1/1
+  round 3/5: agg=154.3 ok=1/1
+  round 4/5: agg=167.3 ok=1/1
+  round 5/5: agg=157.3 ok=1/1
+DONE c=1 spec=1 ok=True 2026-12-10T00:19:55.824897+00:00
+START c=1 spec=2 2026-12-10T00:19:55.837468+00:00
+  round 1/5: agg=256.5 ok=1/1
+  round 2/5: agg=281.2 ok=1/1
+  round 3/5: agg=319.2 ok=1/1
+  round 4/5: agg=310.6 ok=1/1
+  round 5/5: agg=336.7 ok=1/1
+DONE c=1 spec=2 ok=True 2026-12-10T00:20:45.704349+00:00
+START c=1 spec=3 2026-12-10T00:20:45.706610+00:00
+  round 1/5: agg=300.7 ok=1/1
+  round 2/5: agg=329.6 ok=1/1
+  round 3/5: agg=329.0 ok=1/1
+  round 4/5: agg=347.4 ok=1/1
+  round 5/5: agg=319.2 ok=1/1
+DONE c=1 spec=3 ok=True 2026-12-10T00:21:34.453045+00:00
+START c=1 spec=4 2026-12-10T00:21:34.456266+00:00
+  round 1/5: agg=354.6 ok=1/1
+  round 2/5: agg=353.0 ok=1/1
+  round 3/5: agg=304.5 ok=1/1
+  round 4/5: agg=340.6 ok=1/1
+  round 5/5: agg=320.1 ok=1/1
+DONE c=1 spec=4 ok=True 2026-12-10T00:22:21.717119+00:00
+START c=1 spec=5 2026-12-10T00:22:21.719704+00:00
+  round 1/5: agg=325.8 ok=1/1
+  round 2/5: agg=343.5 ok=1/1
+  round 3/5: agg=348.0 ok=1/1
+  round 4/5: agg=338.7 ok=1/1
+  round 5/5: agg=293.6 ok=1/1
+DONE c=1 spec=5 ok=True 2026-12-10T00:23:08.867826+00:00
+START c=1 spec=6 2026-12-10T00:23:08.870215+00:00
+  round 1/5: agg=309.9 ok=1/1
+  round 2/5: agg=329.2 ok=1/1
+  round 3/5: agg=386.2 ok=1/1
+  round 4/5: agg=342.5 ok=1/1
+  round 5/5: agg=350.6 ok=1/1
+DONE c=1 spec=6 ok=True 2026-12-10T00:23:57.278812+00:00
+START c=1 spec=7 2026-12-10T00:23:57.281263+00:00
+  round 1/5: agg=327.4 ok=1/1
+  round 2/5: agg=339.4 ok=1/1
+  round 3/5: agg=395.4 ok=1/1
+  round 4/5: agg=349.5 ok=1/1
+  round 5/5: agg=377.5 ok=1/1
+DONE c=1 spec=7 ok=True 2026-12-10T00:24:45.112040+00:00
+START c=1 spec=8 2026-12-10T00:24:45.113372+00:00
+  round 1/5: agg=374.4 ok=1/1
+  round 2/5: agg=331.9 ok=1/1
+  round 3/5: agg=306.6 ok=1/1
+  round 4/5: agg=392.4 ok=1/1
+  round 5/5: agg=375.3 ok=1/1
+DONE c=1 spec=8 ok=True 2026-12-10T00:25:31.729008+00:00
+START c=2 spec=0 2026-12-10T00:25:31.730682+00:00
+  round 1/5: agg=190.1 ok=2/2
+  round 2/5: agg=187.7 ok=2/2
+  round 3/5: agg=204.2 ok=2/2
+  round 4/5: agg=221.5 ok=2/2
+  round 5/5: agg=200.3 ok=2/2
+DONE c=2 spec=0 ok=True 2026-12-10T00:26:32.473420+00:00
+START c=2 spec=1 2026-12-10T00:26:32.475722+00:00
+  round 1/5: agg=226.7 ok=2/2
+  round 2/5: agg=227.7 ok=2/2
+  round 3/5: agg=209.2 ok=2/2
+  round 4/5: agg=195.5 ok=2/2
+  round 5/5: agg=219.2 ok=2/2
+DONE c=2 spec=1 ok=True 2026-12-10T00:27:35.462274+00:00
+START c=2 spec=2 2026-12-10T00:27:35.465064+00:00
+  round 1/5: agg=399.7 ok=2/2
+  round 2/5: agg=392.5 ok=2/2
+  round 3/5: agg=418.5 ok=2/2
+  round 4/5: agg=357.2 ok=2/2
+  round 5/5: agg=380.3 ok=2/2
+DONE c=2 spec=2 ok=True 2026-12-10T00:28:27.845456+00:00
+START c=2 spec=3 2026-12-10T00:28:27.847594+00:00
+  round 1/5: agg=401.5 ok=2/2
+  round 2/5: agg=388.0 ok=2/2
+  round 3/5: agg=413.4 ok=2/2
+  round 4/5: agg=384.4 ok=2/2
+  round 5/5: agg=390.0 ok=2/2
+DONE c=2 spec=3 ok=True 2026-12-10T00:29:17.815618+00:00
+START c=2 spec=4 2026-12-10T00:29:17.818197+00:00
+  round 1/5: agg=403.3 ok=2/2
+  round 2/5: agg=513.9 ok=2/2
+  round 3/5: agg=474.6 ok=2/2
+  round 4/5: agg=401.3 ok=2/2
+  round 5/5: agg=402.1 ok=2/2
+DONE c=2 spec=4 ok=True 2026-12-10T00:30:09.776919+00:00
+START c=2 spec=5 2026-12-10T00:30:09.779222+00:00
+  round 1/5: agg=492.9 ok=2/2
+  round 2/5: agg=465.4 ok=2/2
+  round 3/5: agg=431.6 ok=2/2
+  round 4/5: agg=437.9 ok=2/2
+  round 5/5: agg=444.5 ok=2/2
+DONE c=2 spec=5 ok=True 2026-12-10T00:31:01.834419+00:00
+START c=2 spec=6 2026-12-10T00:31:01.836978+00:00
+  round 1/5: agg=532.8 ok=2/2
+  round 2/5: agg=436.4 ok=2/2
+  round 3/5: agg=478.0 ok=2/2
+  round 4/5: agg=486.7 ok=2/2
+  round 5/5: agg=531.5 ok=2/2
+DONE c=2 spec=6 ok=True 2026-12-10T00:31:52.873625+00:00
+START c=2 spec=7 2026-12-10T00:31:52.878626+00:00
+  round 1/5: agg=408.0 ok=2/2
+  round 2/5: agg=387.8 ok=2/2
+  round 3/5: agg=428.7 ok=2/2
+  round 4/5: agg=484.2 ok=2/2
+  round 5/5: agg=479.2 ok=2/2
+DONE c=2 spec=7 ok=True 2026-12-10T00:32:44.242000+00:00
+START c=2 spec=8 2026-12-10T00:32:44.243210+00:00
+  round 1/5: agg=410.8 ok=2/2
+  round 2/5: agg=427.8 ok=2/2
+  round 3/5: agg=456.2 ok=2/2
+  round 4/5: agg=522.5 ok=2/2
+  round 5/5: agg=467.5 ok=2/2
+DONE c=2 spec=8 ok=True 2026-12-10T00:33:32.594970+00:00
+START c=3 spec=0 2026-12-10T00:33:32.597433+00:00
+  round 1/5: agg=245.9 ok=3/3
+  round 2/5: agg=228.3 ok=3/3
+  round 3/5: agg=233.3 ok=3/3
+  round 4/5: agg=214.9 ok=3/3
+  round 5/5: agg=218.2 ok=3/3
+DONE c=3 spec=0 ok=True 2026-12-10T00:34:38.291179+00:00
+START c=3 spec=1 2026-12-10T00:34:38.294475+00:00
+  round 1/5: agg=218.6 ok=3/3
+  round 2/5: agg=260.1 ok=3/3
+  round 3/5: agg=248.7 ok=3/3
+  round 4/5: agg=215.4 ok=3/3
+  round 5/5: agg=209.7 ok=3/3
+DONE c=3 spec=1 ok=True 2026-12-10T00:35:42.624904+00:00
+START c=3 spec=2 2026-12-10T00:35:42.628084+00:00
+  round 1/5: agg=419.2 ok=3/3
+  round 2/5: agg=471.6 ok=3/3
+  round 3/5: agg=411.4 ok=3/3
+  round 4/5: agg=455.1 ok=3/3
+  round 5/5: agg=459.4 ok=3/3
+DONE c=3 spec=2 ok=True 2026-12-10T00:36:36.311511+00:00
+START c=3 spec=3 2026-12-10T00:36:36.314764+00:00
+  round 1/5: agg=501.3 ok=3/3
+  round 2/5: agg=417.0 ok=3/3
+  round 3/5: agg=419.3 ok=3/3
+  round 4/5: agg=521.7 ok=3/3
+  round 5/5: agg=530.2 ok=3/3
+DONE c=3 spec=3 ok=True 2026-12-10T00:37:30.937649+00:00
+START c=3 spec=4 2026-12-10T00:37:30.940434+00:00
+  round 1/5: agg=551.7 ok=3/3
+  round 2/5: agg=553.4 ok=3/3
+  round 3/5: agg=478.5 ok=3/3
+  round 4/5: agg=501.1 ok=3/3
+  round 5/5: agg=511.7 ok=3/3
+DONE c=3 spec=4 ok=True 2026-12-10T00:38:25.447828+00:00
+START c=3 spec=5 2026-12-10T00:38:25.450414+00:00
+  round 1/5: agg=557.3 ok=3/3
+  round 2/5: agg=590.5 ok=3/3
+  round 3/5: agg=463.0 ok=3/3
+  round 4/5: agg=486.2 ok=3/3
+  round 5/5: agg=581.7 ok=3/3
+DONE c=3 spec=5 ok=True 2026-12-10T00:39:18.974585+00:00
+START c=3 spec=6 2026-12-10T00:39:18.976880+00:00
+  round 1/5: agg=561.1 ok=3/3
+  round 2/5: agg=518.3 ok=3/3
+  round 3/5: agg=587.3 ok=3/3
+  round 4/5: agg=532.2 ok=3/3
+  round 5/5: agg=563.6 ok=3/3
+DONE c=3 spec=6 ok=True 2026-12-10T00:40:12.818130+00:00
+START c=3 spec=7 2026-12-10T00:40:12.820584+00:00
+  round 1/5: agg=560.5 ok=3/3
+  round 2/5: agg=542.6 ok=3/3
+  round 3/5: agg=517.1 ok=3/3
+  round 4/5: agg=550.5 ok=3/3
+  round 5/5: agg=570.7 ok=3/3
+DONE c=3 spec=7 ok=True 2026-12-10T00:41:05.418462+00:00
+START c=3 spec=8 2026-12-10T00:41:05.421436+00:00
+  round 1/5: agg=592.5 ok=3/3
+  round 2/5: agg=488.1 ok=3/3
+  round 3/5: agg=557.9 ok=3/3
+  round 4/5: agg=573.0 ok=3/3
+  round 5/5: agg=510.1 ok=3/3
+DONE c=3 spec=8 ok=True 2026-12-10T00:41:59.233018+00:00
+START c=4 spec=0 2026-12-10T00:41:59.235656+00:00
+  round 1/5: agg=265.3 ok=4/4
+  round 2/5: agg=302.7 ok=4/4
+  round 3/5: agg=294.8 ok=4/4
+  round 4/5: agg=292.3 ok=4/4
+  round 5/5: agg=269.3 ok=4/4
+DONE c=4 spec=0 ok=True 2026-12-10T00:43:13.789642+00:00
+START c=4 spec=1 2026-12-10T00:43:13.791964+00:00
+  round 1/5: agg=262.8 ok=4/4
+  round 2/5: agg=290.2 ok=4/4
+  round 3/5: agg=270.7 ok=4/4
+  round 4/5: agg=238.4 ok=4/4
+  round 5/5: agg=240.7 ok=4/4
+DONE c=4 spec=1 ok=True 2026-12-10T00:44:23.452083+00:00
+START c=4 spec=2 2026-12-10T00:44:23.454728+00:00
+  round 1/5: agg=455.6 ok=4/4
+  round 2/5: agg=464.9 ok=4/4
+  round 3/5: agg=506.4 ok=4/4
+  round 4/5: agg=503.4 ok=4/4
+  round 5/5: agg=516.4 ok=4/4
+DONE c=4 spec=2 ok=True 2026-12-10T00:45:21.429893+00:00
+START c=4 spec=3 2026-12-10T00:45:21.433525+00:00
+  round 1/5: agg=606.5 ok=4/4
+  round 2/5: agg=536.0 ok=4/4
+  round 3/5: agg=511.7 ok=4/4
+  round 4/5: agg=539.8 ok=4/4
+  round 5/5: agg=556.0 ok=4/4
+DONE c=4 spec=3 ok=True 2026-12-10T00:46:17.912706+00:00
+START c=4 spec=4 2026-12-10T00:46:17.915369+00:00
+  round 1/5: agg=462.7 ok=4/4
+  round 2/5: agg=588.3 ok=4/4
+  round 3/5: agg=618.6 ok=4/4
+  round 4/5: agg=570.9 ok=4/4
+  round 5/5: agg=570.7 ok=4/4
+DONE c=4 spec=4 ok=True 2026-12-10T00:47:13.901711+00:00
+START c=4 spec=5 2026-12-10T00:47:13.904731+00:00
+  round 1/5: agg=563.0 ok=4/4
+  round 2/5: agg=651.5 ok=4/4
+  round 3/5: agg=595.2 ok=4/4
+  round 4/5: agg=582.5 ok=4/4
+  round 5/5: agg=641.6 ok=4/4
+DONE c=4 spec=5 ok=True 2026-12-10T00:48:09.904196+00:00
+START c=4 spec=6 2026-12-10T00:48:09.907328+00:00
+  round 1/5: agg=571.3 ok=4/4
+  round 2/5: agg=697.7 ok=4/4
+  round 3/5: agg=645.8 ok=4/4
+  round 4/5: agg=671.8 ok=4/4
+  round 5/5: agg=580.4 ok=4/4
+DONE c=4 spec=6 ok=True 2026-12-10T00:49:04.852299+00:00
+START c=4 spec=7 2026-12-10T00:49:04.855010+00:00
+  round 1/5: agg=609.4 ok=4/4
+  round 2/5: agg=569.0 ok=4/4
+  round 3/5: agg=627.8 ok=4/4
+  round 4/5: agg=625.3 ok=4/4
+  round 5/5: agg=555.5 ok=4/4
+DONE c=4 spec=7 ok=True 2026-12-10T00:49:59.233307+00:00
+START c=4 spec=8 2026-12-10T00:49:59.235489+00:00
+  round 1/5: agg=570.9 ok=4/4
+  round 2/5: agg=639.7 ok=4/4
+  round 3/5: agg=623.6 ok=4/4
+  round 4/5: agg=641.8 ok=4/4
+  round 5/5: agg=676.7 ok=4/4
+DONE c=4 spec=8 ok=True 2026-12-10T00:50:55.089708+00:00
+START c=5 spec=0 2026-12-10T00:50:55.092533+00:00
+  round 1/5: agg=272.1 ok=5/5
+  round 2/5: agg=269.9 ok=5/5
+  round 3/5: agg=287.9 ok=5/5
+  round 4/5: agg=289.4 ok=5/5
+  round 5/5: agg=306.1 ok=5/5
+DONE c=5 spec=0 ok=True 2026-12-10T00:52:10.461684+00:00
+START c=5 spec=1 2026-12-10T00:52:10.465299+00:00
+  round 1/5: agg=257.4 ok=5/5
+  round 2/5: agg=304.9 ok=5/5
+  round 3/5: agg=273.0 ok=5/5
+  round 4/5: agg=289.9 ok=5/5
+  round 5/5: agg=298.5 ok=5/5
+DONE c=5 spec=1 ok=True 2026-12-10T00:53:27.272048+00:00
+START c=5 spec=2 2026-12-10T00:53:27.274659+00:00
+  round 1/5: agg=560.8 ok=5/5
+  round 2/5: agg=567.5 ok=5/5
+  round 3/5: agg=554.8 ok=5/5
+  round 4/5: agg=536.1 ok=5/5
+  round 5/5: agg=560.1 ok=5/5
+DONE c=5 spec=2 ok=True 2026-12-10T00:54:29.605935+00:00
+START c=5 spec=3 2026-12-10T00:54:29.607962+00:00
+  round 1/5: agg=545.7 ok=5/5
+  round 2/5: agg=557.6 ok=5/5
+  round 3/5: agg=631.5 ok=5/5
+  round 4/5: agg=549.8 ok=5/5
+  round 5/5: agg=574.2 ok=5/5
+DONE c=5 spec=3 ok=True 2026-12-10T00:55:33.024287+00:00
+START c=5 spec=4 2026-12-10T00:55:33.026750+00:00
+  round 1/5: agg=555.6 ok=5/5
+  round 2/5: agg=606.8 ok=5/5
+  round 3/5: agg=562.1 ok=5/5
+  round 4/5: agg=608.4 ok=5/5
+  round 5/5: agg=634.8 ok=5/5
+DONE c=5 spec=4 ok=True 2026-12-10T00:56:30.871813+00:00
+START c=5 spec=5 2026-12-10T00:56:30.874466+00:00
+  round 1/5: agg=639.3 ok=5/5
+  round 2/5: agg=661.5 ok=5/5
+  round 3/5: agg=681.2 ok=5/5
+  round 4/5: agg=607.8 ok=5/5
+  round 5/5: agg=618.1 ok=5/5
+DONE c=5 spec=5 ok=True 2026-12-10T00:57:28.836687+00:00
+START c=5 spec=6 2026-12-10T00:57:28.839061+00:00
+  round 1/5: agg=535.7 ok=5/5
+  round 2/5: agg=615.6 ok=5/5
+  round 3/5: agg=633.0 ok=5/5
+  round 4/5: agg=708.0 ok=5/5
+  round 5/5: agg=667.1 ok=5/5
+DONE c=5 spec=6 ok=True 2026-12-10T00:58:26.353341+00:00
+START c=5 spec=7 2026-12-10T00:58:26.355854+00:00
+  round 1/5: agg=625.1 ok=5/5
+  round 2/5: agg=683.7 ok=5/5
+  round 3/5: agg=639.0 ok=5/5
+  round 4/5: agg=663.3 ok=5/5
+  round 5/5: agg=608.9 ok=5/5
+DONE c=5 spec=7 ok=True 2026-12-10T00:59:26.040124+00:00
+START c=5 spec=8 2026-12-10T00:59:26.042723+00:00
+  round 1/5: agg=650.8 ok=5/5
+  round 2/5: agg=611.1 ok=5/5
+  round 3/5: agg=634.5 ok=5/5
+  round 4/5: agg=665.2 ok=5/5
+  round 5/5: agg=734.7 ok=5/5
+DONE c=5 spec=8 ok=True 2026-12-10T01:00:29.723866+00:00
+START c=6 spec=0 2026-12-10T01:00:29.726477+00:00
+  round 1/5: agg=356.9 ok=6/6
+  round 2/5: agg=323.6 ok=6/6
+  round 3/5: agg=227.1 ok=6/6
+  round 4/5: agg=341.7 ok=6/6
+  round 5/5: agg=278.0 ok=6/6
+DONE c=6 spec=0 ok=True 2026-12-10T01:01:51.553936+00:00
+START c=6 spec=1 2026-12-10T01:01:51.556106+00:00
+  round 1/5: agg=344.7 ok=6/6
+  round 2/5: agg=290.3 ok=6/6
+  round 3/5: agg=268.8 ok=6/6
+  round 4/5: agg=290.1 ok=6/6
+  round 5/5: agg=304.9 ok=6/6
+DONE c=6 spec=1 ok=True 2026-12-10T01:03:07.209033+00:00
+START c=6 spec=2 2026-12-10T01:03:07.211633+00:00
+  round 1/5: agg=652.0 ok=6/6
+  round 2/5: agg=534.0 ok=6/6
+  round 3/5: agg=565.1 ok=6/6
+  round 4/5: agg=585.6 ok=6/6
+  round 5/5: agg=553.1 ok=6/6
+DONE c=6 spec=2 ok=True 2026-12-10T01:04:12.214496+00:00
+START c=6 spec=3 2026-12-10T01:04:12.218335+00:00
+  round 1/5: agg=681.4 ok=6/6
+  round 2/5: agg=562.9 ok=6/6
+  round 3/5: agg=564.4 ok=6/6
+  round 4/5: agg=570.7 ok=6/6
+  round 5/5: agg=579.2 ok=6/6
+DONE c=6 spec=3 ok=True 2026-12-10T01:05:13.809869+00:00
+START c=6 spec=4 2026-12-10T01:05:13.812179+00:00
+  round 1/5: agg=601.5 ok=6/6
+  round 2/5: agg=613.7 ok=6/6
+  round 3/5: agg=667.7 ok=6/6
+  round 4/5: agg=585.2 ok=6/6
+  round 5/5: agg=616.0 ok=6/6
+DONE c=6 spec=4 ok=True 2026-12-10T01:06:14.516878+00:00
+START c=6 spec=5 2026-12-10T01:06:14.519774+00:00
+  round 1/5: agg=702.3 ok=6/6
+  round 2/5: agg=612.5 ok=6/6
+  round 3/5: agg=621.7 ok=6/6
+  round 4/5: agg=703.1 ok=6/6
+  round 5/5: agg=738.3 ok=6/6
+DONE c=6 spec=5 ok=True 2026-12-10T01:07:12.401029+00:00
+START c=6 spec=6 2026-12-10T01:07:12.403264+00:00
+  round 1/5: agg=709.7 ok=6/6
+  round 2/5: agg=728.9 ok=6/6
+  round 3/5: agg=708.7 ok=6/6
+  round 4/5: agg=674.9 ok=6/6
+  round 5/5: agg=667.1 ok=6/6
+DONE c=6 spec=6 ok=True 2026-12-10T01:08:09.371059+00:00
+START c=6 spec=7 2026-12-10T01:08:09.373764+00:00
+  round 1/5: agg=715.0 ok=6/6
+  round 2/5: agg=718.8 ok=6/6
+  round 3/5: agg=733.5 ok=6/6
+  round 4/5: agg=736.4 ok=6/6
+  round 5/5: agg=734.7 ok=6/6
+DONE c=6 spec=7 ok=True 2026-12-10T01:09:07.134590+00:00
+START c=6 spec=8 2026-12-10T01:09:07.137244+00:00
+  round 1/5: agg=703.9 ok=6/6
+  round 2/5: agg=699.7 ok=6/6
+  round 3/5: agg=710.2 ok=6/6
+  round 4/5: agg=730.9 ok=6/6
+  round 5/5: agg=687.0 ok=6/6
+DONE c=6 spec=8 ok=True 2026-12-10T01:10:10.740646+00:00
+START c=7 spec=0 2026-12-10T01:10:10.743882+00:00
+  round 1/5: agg=315.9 ok=7/7
+  round 2/5: agg=314.2 ok=7/7
+  round 3/5: agg=339.0 ok=7/7
+  round 4/5: agg=296.1 ok=7/7
+  round 5/5: agg=283.7 ok=7/7
+DONE c=7 spec=0 ok=True 2026-12-10T01:11:36.384591+00:00
+START c=7 spec=1 2026-12-10T01:11:36.387349+00:00
+  round 1/5: agg=290.2 ok=7/7
+  round 2/5: agg=295.9 ok=7/7
+  round 3/5: agg=306.2 ok=7/7
+  round 4/5: agg=316.3 ok=7/7
+  round 5/5: agg=284.2 ok=7/7
+DONE c=7 spec=1 ok=True 2026-12-10T01:13:00.732393+00:00
+START c=7 spec=2 2026-12-10T01:13:00.735592+00:00
+  round 1/5: agg=605.8 ok=7/7
+  round 2/5: agg=580.5 ok=7/7
+  round 3/5: agg=605.4 ok=7/7
+  round 4/5: agg=600.8 ok=7/7
+  round 5/5: agg=644.4 ok=7/7
+DONE c=7 spec=2 ok=True 2026-12-10T01:14:06.675173+00:00
+START c=7 spec=3 2026-12-10T01:14:06.678408+00:00
+  round 1/5: agg=583.9 ok=7/7
+  round 2/5: agg=652.1 ok=7/7
+  round 3/5: agg=549.1 ok=7/7
+  round 4/5: agg=639.1 ok=7/7
+  round 5/5: agg=600.9 ok=7/7
+DONE c=7 spec=3 ok=True 2026-12-10T01:15:09.551598+00:00
+START c=7 spec=4 2026-12-10T01:15:09.554183+00:00
+  round 1/5: agg=687.8 ok=7/7
+  round 2/5: agg=781.0 ok=7/7
+  round 3/5: agg=688.8 ok=7/7
+  round 4/5: agg=680.2 ok=7/7
+  round 5/5: agg=675.8 ok=7/7
+DONE c=7 spec=4 ok=True 2026-12-10T01:16:11.114613+00:00
+START c=7 spec=5 2026-12-10T01:16:11.118402+00:00
+  round 1/5: agg=697.7 ok=7/7
+  round 2/5: agg=700.2 ok=7/7
+  round 3/5: agg=713.5 ok=7/7
+  round 4/5: agg=722.8 ok=7/7
+  round 5/5: agg=741.7 ok=7/7
+DONE c=7 spec=5 ok=True 2026-12-10T01:17:12.233371+00:00
+START c=7 spec=6 2026-12-10T01:17:12.235608+00:00
+  round 1/5: agg=776.0 ok=7/7
+  round 2/5: agg=753.5 ok=7/7
+  round 3/5: agg=782.5 ok=7/7
+  round 4/5: agg=747.8 ok=7/7
+  round 5/5: agg=720.7 ok=7/7
+DONE c=7 spec=6 ok=True 2026-12-10T01:18:13.997808+00:00
+START c=7 spec=7 2026-12-10T01:18:14.000648+00:00
+  round 1/5: agg=726.5 ok=7/7
+  round 2/5: agg=750.6 ok=7/7
+  round 3/5: agg=776.3 ok=7/7
+  round 4/5: agg=724.6 ok=7/7
+  round 5/5: agg=762.7 ok=7/7
+DONE c=7 spec=7 ok=True 2026-12-10T01:19:17.838848+00:00
+START c=7 spec=8 2026-12-10T01:19:17.842155+00:00
+  round 1/5: agg=718.3 ok=7/7
+  round 2/5: agg=760.4 ok=7/7
+  round 3/5: agg=789.1 ok=7/7
+  round 4/5: agg=712.7 ok=7/7
+  round 5/5: agg=776.4 ok=7/7
+DONE c=7 spec=8 ok=True 2026-12-10T01:20:18.552499+00:00
+START c=8 spec=0 2026-12-10T01:20:18.554911+00:00
+  round 1/5: agg=274.1 ok=8/8
+  round 2/5: agg=313.1 ok=8/8
+  round 3/5: agg=334.1 ok=8/8
+  round 4/5: agg=345.6 ok=8/8
+  round 5/5: agg=351.6 ok=8/8
+DONE c=8 spec=0 ok=True 2026-12-10T01:21:48.070996+00:00
+START c=8 spec=1 2026-12-10T01:21:48.073354+00:00
+  round 1/5: agg=346.2 ok=8/8
+  round 2/5: agg=348.3 ok=8/8
+  round 3/5: agg=332.0 ok=8/8
+  round 4/5: agg=323.8 ok=8/8
+  round 5/5: agg=389.9 ok=8/8
+DONE c=8 spec=1 ok=True 2026-12-10T01:23:20.496658+00:00
+START c=8 spec=2 2026-12-10T01:23:20.499041+00:00
+  round 1/5: agg=662.6 ok=8/8
+  round 2/5: agg=666.4 ok=8/8
+  round 3/5: agg=599.1 ok=8/8
+  round 4/5: agg=619.2 ok=8/8
+  round 5/5: agg=566.3 ok=8/8
+DONE c=8 spec=2 ok=True 2026-12-10T01:24:31.916356+00:00
+START c=8 spec=3 2026-12-10T01:24:31.919541+00:00
+  round 1/5: agg=646.3 ok=8/8
+  round 2/5: agg=630.5 ok=8/8
+  round 3/5: agg=672.6 ok=8/8
+  round 4/5: agg=689.8 ok=8/8
+  round 5/5: agg=794.1 ok=8/8
+DONE c=8 spec=3 ok=True 2026-12-10T01:25:36.469527+00:00
+START c=8 spec=4 2026-12-10T01:25:36.472785+00:00
+  round 1/5: agg=668.4 ok=8/8
+  round 2/5: agg=686.0 ok=8/8
+  round 3/5: agg=873.6 ok=8/8
+  round 4/5: agg=719.8 ok=8/8
+  round 5/5: agg=761.5 ok=8/8
+DONE c=8 spec=4 ok=True 2026-12-10T01:26:43.175075+00:00
+START c=8 spec=5 2026-12-10T01:26:43.177896+00:00
+  round 1/5: agg=762.8 ok=8/8
+  round 2/5: agg=780.5 ok=8/8
+  round 3/5: agg=803.0 ok=8/8
+  round 4/5: agg=730.6 ok=8/8
+  round 5/5: agg=765.0 ok=8/8
+DONE c=8 spec=5 ok=True 2026-12-10T01:27:49.087088+00:00
+START c=8 spec=6 2026-12-10T01:27:49.089878+00:00
+  round 1/5: agg=837.2 ok=8/8
+  round 2/5: agg=844.3 ok=8/8
+  round 3/5: agg=829.5 ok=8/8
+  round 4/5: agg=719.3 ok=8/8
+  round 5/5: agg=759.9 ok=8/8
+DONE c=8 spec=6 ok=True 2026-12-10T01:28:56.032961+00:00
+START c=8 spec=7 2026-12-10T01:28:56.035343+00:00
+  round 1/5: agg=730.6 ok=8/8
+  round 2/5: agg=678.5 ok=8/8
+  round 3/5: agg=754.5 ok=8/8
+  round 4/5: agg=796.9 ok=8/8
+  round 5/5: agg=814.8 ok=8/8
+DONE c=8 spec=7 ok=True 2026-12-10T01:29:58.532169+00:00
+START c=8 spec=8 2026-12-10T01:29:58.534617+00:00
+  round 1/5: agg=739.3 ok=8/8
+  round 2/5: agg=777.4 ok=8/8
+  round 3/5: agg=748.6 ok=8/8
+  round 4/5: agg=785.6 ok=8/8
+  round 5/5: agg=790.3 ok=8/8
+DONE c=8 spec=8 ok=True 2026-12-10T01:31:01.661858+00:00
