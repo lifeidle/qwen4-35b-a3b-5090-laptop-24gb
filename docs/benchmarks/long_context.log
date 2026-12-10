@@ -1,0 +1,12 @@
+LONG START target=32768
+  pp=15442 ttft=2.1s tg=466.9
+LONG START target=65536
+  pp=14902 ttft=4.4s tg=413.7
+LONG START target=131072
+  pp=14383 ttft=9.1s tg=277.7
+LONG START target=262144
+  pp=13322 ttft=19.7s tg=255.0
+LONG START target=524288
+  pp=11436 ttft=45.8s tg=284.0
+LONG START target=1048576
+  ERROR HTTP Error 400: Bad Request
