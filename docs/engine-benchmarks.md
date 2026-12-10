@@ -97,7 +97,18 @@ Answer check: all four engines answered the 2K–30K bottleneck questions correc
 - [`benchmarks/results-basalt-nvfp4.json`](../benchmarks/results-basalt-nvfp4.json) — Basalt 0.7.2 NVFP4
 - [`benchmarks/results-magnitude-nvfp4.json`](../benchmarks/results-magnitude-nvfp4.json) — Magnitude 0.3.23 NVFP4
 
-## 9. 复现命令 / Reproduce
+## 9. 后续全矩阵 / Follow-up matrix
+
+2026-12-10 对 Basalt NVFP4 做了完整 **8 并发 × 9 spec = 72 组**矩阵，每组 5 轮：
+
+- 8 并发 / DFlash2 spec 6：**829.5 tok/s** 聚合，5 轮范围 719.3–844.3
+- 单请求 / DFlash2 spec 8：**374.4 tok/s** 聚合；引擎内 decode 中位数 **438.6 tok/s**
+- MTP 对照：单请求 315.8、8 并发 527.0 tok/s，均低于 DFlash2
+- 长上下文：32K / 64K / 128K / 256K / 512K 全部通过；1,048,446 token 请求 TTFT 117.6 s、prefill 8,912 tok/s、decode 113.9 tok/s
+
+完整数据、矩阵表、稳定性指标和图表见 [`basalt-matrix.md`](basalt-matrix.md)。
+
+## 10. 复现命令 / Reproduce
 
 Benchmark script supports `BENCH_URL`, `BENCH_HEALTH_URL`, `BENCH_MODEL`, `BENCH_ENGINE`, and `BENCH_OUT`:
 
