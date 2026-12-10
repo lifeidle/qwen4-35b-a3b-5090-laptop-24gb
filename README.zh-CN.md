@@ -16,6 +16,8 @@
 | **API** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
 
 > **2026-12-09 更新**：最初结论是 llama.cpp。随后在同一台机器上实测最新版 Strata、Basalt 0.7.2 NVFP4 与 Magnitude 0.3.23 NVFP4，完整对比见 [docs/engine-benchmarks.md](docs/engine-benchmarks.md)。
+>
+> **2026-12-10 矩阵更新**：Basalt NVFP4 已跑完 **8 并发 × 9 spec = 72 组**，每组 5 轮。**8 并发 / DFlash2 spec 6** 聚合 **829.5 tok/s**；单请求 **spec 8** 聚合 **374.4 tok/s**。**1M 上下文实测通过**。详见 [docs/basalt-matrix.md](docs/basalt-matrix.md)。
 
 ---
 
@@ -250,14 +252,19 @@ docs/quantization.md         量化选型细节
 docs/engine-selection.md     引擎选型与失败日志
 docs/benchmarks.md           llama.cpp 测试方法与原始数据
 docs/engine-benchmarks.md    2026-12-09 四引擎同机横评
+docs/basalt-matrix.md        2026-12-10 并发×spec 全矩阵与 1M 上下文
 docs/faq.md                  常见问题（中英双语）
-assets/charts/*.svg          14 张对比图表（明/暗双主题）
+assets/charts/*.svg          19 张对比图表（明/暗双主题）
 tools/generate_charts.py     图表生成脚本
 benchmarks/run_bench.py      可复现测试脚本
+benchmarks/basalt_matrix.py  Basalt 矩阵压测脚本
 benchmarks/results.json      llama.cpp 原始结果
 benchmarks/results-strata-iq4xs.json
 benchmarks/results-basalt-nvfp4.json
 benchmarks/results-magnitude-nvfp4.json
+benchmarks/basalt-matrix.json / .csv / -rounds.csv
+benchmarks/basalt-mtp-reference.json
+benchmarks/basalt-long-context.json
 scripts/start-qwen4-24g.bat  一键启动
 ```
 
