@@ -92,10 +92,10 @@ Answer check: all four engines answered the 2K–30K bottleneck questions correc
 
 ## 8. 原始数据 / Raw data
 
-- [`benchmarks/results.json`](../benchmarks/results.json) — llama.cpp baseline
-- [`benchmarks/results-strata-iq4xs.json`](../benchmarks/results-strata-iq4xs.json) — Strata 0.2.29
-- [`benchmarks/results-basalt-nvfp4.json`](../benchmarks/results-basalt-nvfp4.json) — Basalt 0.7.2 NVFP4
-- [`benchmarks/results-magnitude-nvfp4.json`](../benchmarks/results-magnitude-nvfp4.json) — Magnitude 0.3.23 NVFP4
+- [`benchmarks/results.json`](benchmarks/results.json) — llama.cpp baseline
+- [`benchmarks/results-strata-iq4xs.json`](benchmarks/results-strata-iq4xs.json) — Strata 0.2.29
+- [`benchmarks/results-basalt-nvfp4.json`](benchmarks/results-basalt-nvfp4.json) — Basalt 0.7.2 NVFP4
+- [`benchmarks/results-magnitude-nvfp4.json`](benchmarks/results-magnitude-nvfp4.json) — Magnitude 0.3.23 NVFP4
 
 ## 9. 后续全矩阵 / Follow-up matrix
 
