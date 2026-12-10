@@ -22,6 +22,8 @@
 | **最佳 API / APIs** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
 
 > **2026-12-09 更新**：原始结论是 llama.cpp；随后在同一台机器上实测了最新版 Strata、Basalt 0.7.2 NVFP4 与 Magnitude 0.3.23 NVFP4。完整对比见 [docs/engine-benchmarks.md](docs/engine-benchmarks.md)。
+>
+> **2026-12-10 矩阵更新**：Basalt NVFP4 已跑完 **8 并发 × 9 spec = 72 组**，每组 5 轮。**8 并发 / DFlash2 spec 6** 聚合 **829.5 tok/s**；单请求 **spec 8** 聚合 **374.4 tok/s**。**1M 上下文实测通过**。详见 [docs/basalt-matrix.md](docs/basalt-matrix.md)。
 
 > **语言 / Language**: [自动按浏览器语言切换 / auto-detect by browser language](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [中文完整版](README.zh-CN.md) · [Full English version](README.en.md)
 >
@@ -150,6 +152,7 @@
 - [引擎选型细节](docs/engine-selection.md) / [Engine selection details](docs/engine-selection.md)
 - [基准方法与原始数据](docs/benchmarks.md) / [Benchmark methodology](docs/benchmarks.md)
 - [2026-12-09 引擎横评：llama.cpp / Strata / Basalt / Magnitude](docs/engine-benchmarks.md)
+- [2026-12-10 Basalt NVFP4 并发 × spec 全矩阵 + 1M 上下文](docs/basalt-matrix.md)
 - [常见问题 FAQ（中英双语）](docs/faq.md)
 - [一键启动脚本](scripts/start-qwen4-24g.bat) · [测试脚本](benchmarks/run_bench.py) · [原始数据](benchmarks/results.json)
 
