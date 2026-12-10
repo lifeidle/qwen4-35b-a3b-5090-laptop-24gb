@@ -1,6 +1,11 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/dark/hero-summary.svg">
+  <img src="assets/charts/hero-summary.svg" alt="Qwen4 RTX 5090 Laptop 24GB 最快实测：829.5 tok/s 聚合解码">
+</picture>
+
 # Qwen4-35B-A3B 在 RTX 5090 Laptop 24GB 上的本地部署与实测
 
-[自动语言版 / Auto language](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [English version](README.en.md) · [返回双语首页 / Back to bilingual home](README.md)
+[自动语言版 / Auto language](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [English version](README.en.md) · [仓库根首页 / Repository home](https://github.com/lifeidle/qwen4-35b-a3b-5090-laptop-24gb)
 
 ## 关键数据（置顶）
 
@@ -15,9 +20,9 @@
 | **显存** | llama.cpp **20,960 MiB（85.7%）**；Strata **约 22.0GB**；Basalt **约 22.2GB** |
 | **API** | llama.cpp `:8082/v1` · Strata `:8080/v1` · Basalt `:8080/v1` · Magnitude `:10100/inference/v1` |
 
-> **2026-12-09 更新**：最初结论是 llama.cpp。随后在同一台机器上实测最新版 Strata、Basalt 0.7.2 NVFP4 与 Magnitude 0.3.23 NVFP4，完整对比见 [docs/engine-benchmarks.md](docs/engine-benchmarks.md)。
+> **2026-12-09 更新**：最初结论是 llama.cpp。随后在同一台机器上实测最新版 Strata、Basalt 0.7.2 NVFP4 与 Magnitude 0.3.23 NVFP4，完整对比见 [docs/engine-benchmarks.md](engine-benchmarks.md)。
 >
-> **2026-12-10 矩阵更新**：Basalt NVFP4 已跑完 **8 并发 × 9 spec = 72 组**，每组 5 轮。**8 并发 / DFlash2 spec 6** 聚合 **829.5 tok/s**；单请求 **spec 8** 聚合 **374.4 tok/s**。**1M 上下文实测通过**。详见 [docs/basalt-matrix.md](docs/basalt-matrix.md)。
+> **2026-12-10 矩阵更新**：Basalt NVFP4 已跑完 **8 并发 × 9 spec = 72 组**，每组 5 轮。**8 并发 / DFlash2 spec 6** 聚合 **829.5 tok/s**；单请求 **spec 8** 聚合 **374.4 tok/s**。**1M 上下文实测通过**。详见 [docs/basalt-matrix.md](basalt-matrix.md)。
 
 ---
 
@@ -146,7 +151,7 @@ Qwen4-35B-A3B 不只是 35B：除 35B MoE 权重（每 token 激活 3B）外，�
 | **简单、稳定、兼容广** | **llama.cpp b12973 UD-IQ4_XS** | 代码 157 tok/s，30K prefill 3,766 tok/s，OpenAI API 开箱可用 |
 | **本机不推荐** | Magnitude 0.3.23 NVFP4 | 代码最高 137 tok/s，30K prefill 1,782 tok/s，未达到约 192 tok/s 的估算 |
 
-2026-12-04 最初测试的是 Strata 0.1.55 与 Basalt 0.3.3：当时 Strata 不接受动态量化专家几何，Basalt Windows 包没有转换工具。这些记录现在只作历史参考。Strata 0.2.26+ 已正式支持 Qwen4，并可直接加载原始 GGUF 目录；Basalt 0.7.x 提供自包含 NVFP4 包。详见 [引擎横评](docs/engine-benchmarks.md) 与 [历史记录](docs/engine-selection.md)。
+2026-12-04 最初测试的是 Strata 0.1.55 与 Basalt 0.3.3：当时 Strata 不接受动态量化专家几何，Basalt Windows 包没有转换工具。这些记录现在只作历史参考。Strata 0.2.26+ 已正式支持 Qwen4，并可直接加载原始 GGUF 目录；Basalt 0.7.x 提供自包含 NVFP4 包。详见 [引擎横评](engine-benchmarks.md) 与 [历史记录](engine-selection.md)。
 
 ## 4. 快速开始
 
